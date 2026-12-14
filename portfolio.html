@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>허곤 포트폴리오 제안서 | D2C &amp; AX 총괄</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --paper: #ffffff;
+      --canvas: #e6e6ea;
+      --ink: #111111;
+      --ink-sub: #3d3d3d;
+      --ink-muted: #767676;
+      --line-dark: #111111;
+      --line: #dedee2;
+      --line-light: #ededf0;
+      --surface: #f6f6f8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    .nw {
+      white-space: nowrap;
+    }
+
+    .deck-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px 54px;
+      background: var(--canvas);
+    }
+
+    body.is-fullscreen .deck-viewport {
+      padding: 0 0 44px;
+    }
+
+    .slide-sheet {
+      position: relative;
+      width: min(100%, calc((100vh - 68px) * 1.7778));
+      height: min(calc(100vh - 68px), calc(100vw / 1.7778));
+      background: var(--paper);
+      border: 1px solid #cfcfd4;
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(26px, 3.6vh, 46px) clamp(36px, 4vw, 64px);
+      background: var(--paper);
+      color: var(--ink);
+      user-select: text;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    /* 상단 러닝 헤더 */
+    .doc-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: clamp(10px, 1.3vh, 14px);
+      border-bottom: 1.5px solid var(--line-dark);
+      margin-bottom: clamp(18px, 2.4vh, 28px);
+      flex-shrink: 0;
+    }
+
+    .doc-header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+    }
+
+    .doc-index {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .doc-cat {
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .doc-pnum {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* 비대칭 스플릿: 텍스트(34%) vs 시각자료(66%) */
+    .split-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 3.4fr 6.6fr;
+      gap: clamp(28px, 3.6vw, 54px);
+      align-items: center;
+    }
+
+    .split-grid.ref-left {
+      grid-template-columns: 6.6fr 3.4fr;
+    }
+
+    /* 설명 컬럼 — 수직 중앙 응집 배치 */
+    .pane-desc {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(22px, 3.2vh, 36px);
+      min-height: 0;
+    }
+
+    .desc-head {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.1vh, 13px);
+    }
+
+    .kicker {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .big-num {
+      font-size: clamp(44px, 4.6vw, 72px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      margin: 2px 0 4px;
+    }
+
+    .big-num small {
+      display: block;
+      font-size: clamp(13px, 0.96vw, 15px);
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+      margin-top: 8px;
+    }
+
+    .page-title {
+      font-size: clamp(18.5px, 1.58vw, 24px);
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .one-liner {
+      font-size: clamp(13px, 0.92vw, 14.5px);
+      line-height: 1.6;
+      color: var(--ink-sub);
+    }
+
+    /* 심플한 3줄 핵심 리스트 */
+    .point-list {
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .point-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      padding: clamp(9px, 1.2vh, 13px) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+      font-size: clamp(12px, 0.85vw, 13.5px);
+      line-height: 1.48;
+    }
+
+    .point-key {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .point-val {
+      color: var(--ink-sub);
+    }
+
+    .point-val strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* 시각 참고자료 영역 — 풀 높이 활용하되 내부 잘림 없음 */
+    .pane-ref {
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .visual-stage {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: clamp(16px, 2vh, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .stage-top strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stage-top span {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* 이미지가 좌우 잘림 없이 온전히 다 보이는 액자 */
+    .shot-box {
+      flex: 1;
+      min-height: 0;
+      border: 1px solid #d4d4d8;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+      padding: 6px;
+    }
+
+    .shot-box.dark-pad {
+      background: #0e0e10;
+      padding: 0;
+    }
+
+    .shot-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .shot-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .shot-caption-bar strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .shot-caption-bar span {
+      color: var(--ink-muted);
+      font-size: 11.5px;
+    }
+
+    /* 하단 지표 스트립 */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .kpi-strip.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .kpi-strip.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .kpi-strip.cols-5 { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+
+    .kpi-cell {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 11px 14px;
+    }
+
+    .kpi-cell.em {
+      border: 1.5px solid var(--ink);
+    }
+
+    .kpi-cell .k {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+
+    .kpi-cell .v {
+      font-size: clamp(13.5px, 1vw, 16.5px);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .kpi-cell .s {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* 표지 전용 레이아웃 */
+    .cover-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 4.5fr 5.5fr;
+      gap: clamp(32px, 4vw, 60px);
+      align-items: center;
+    }
+
+    .cover-headline {
+      font-size: clamp(25px, 2.45vw, 38px);
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.035em;
+      margin-top: 10px;
+    }
+
+    .cover-right-panel {
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: clamp(20px, 2.6vh, 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cover-profile-top {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 24px;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 20px;
+      flex: 1;
+    }
+
+    .cover-portrait {
+      width: 100%;
+      max-height: 240px;
+      aspect-ratio: 312 / 400;
+      object-fit: cover;
+      border: 1px solid #cfcfd4;
+      display: block;
+    }
+
+    /* 바 비교 보드 */
+    .bar-board {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .bar-row-card {
+      border: 1px solid var(--line);
+      padding: 18px 22px;
+      background: #ffffff;
+    }
+
+    .bar-row-card.active-card {
+      border: 1.5px solid var(--ink);
+    }
+
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .bar-company {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .bar-company span {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-left: 8px;
+    }
+
+    .bar-multiple {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .bar-visual-line {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .track-line {
+      height: 11px;
+      background: var(--line-light);
+    }
+
+    .track-fill {
+      height: 100%;
+      background: var(--ink);
+    }
+
+    .bar-subnote {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* 6대 밸류체인 밀도 높은 그리드 */
+    .flow-6-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 12px;
+      flex: 1;
+    }
+
+    .flow-card {
+      border: 1px solid var(--line);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+
+    .flow-card.strong {
+      border: 1.5px solid var(--ink);
+    }
+
+    .flow-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .flow-card.strong .flow-num span:last-child {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .flow-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .flow-card p {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      line-height: 1.48;
+    }
+
+    .flow-foot {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface);
+      padding: 6px 10px;
+      border: 1px solid var(--line-light);
+    }
+
+    /* 4단계 풀스택 파이프라인 도식 */
+    .stack-4-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      flex: 1;
+    }
+
+    .stack-col {
+      border: 1px solid var(--line);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+
+    .stack-col.em {
+      border: 1.5px solid var(--ink);
+    }
+
+    .stack-items {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 12px 0;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .stack-chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .stack-col.em .stack-chip {
+      background: #ffffff;
+      border-color: #c8c8ce;
+    }
+
+    /* 5단계 AI 광고 × 쇼핑몰 Closed-Loop 도식 (여백 없이 꽉 찬 아키텍처) */
+    .loop-diagram-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 22px 22px;
+    }
+
+    .loop-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .input-pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .input-pill span {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .loop-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .loop-node {
+      border: 1px solid var(--line);
+      padding: 18px 13px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .loop-node.gate {
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+    }
+
+    .loop-step-id {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink);
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .loop-node h5 {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .loop-node p {
+      font-size: 11.3px;
+      color: var(--ink-sub);
+      line-height: 1.44;
+    }
+
+    .loop-dual-target {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .target-box {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 10px 14px;
+      font-size: 11.8px;
+      line-height: 1.45;
+    }
+
+    .target-box strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .loop-feedback-bar {
+      background: var(--ink);
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 상담톡 실증 레이아웃 (어드민 전체 화면 + 고객 위젯 나란히 온전 노출) */
+    .cs-proof-layout {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 하단 뷰어 컨트롤 바 */
+    .viewer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 42px;
+      background: #ffffff;
+      border-top: 1px solid #cfcfd4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 12px;
+      z-index: 50;
+    }
+
+    .v-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .v-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .v-btn:hover {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .v-btn.solid {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .v-sep {
+      width: 1px;
+      height: 13px;
+      background: var(--line);
+      margin: 0 4px;
+    }
+
+    .v-page {
+      font-weight: 700;
+      color: var(--ink);
+      padding: 0 8px;
+      min-width: 64px;
+      text-align: center;
+    }
+
+    .index-panel {
+      position: fixed;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      padding: 14px;
+      width: min(92vw, 780px);
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      z-index: 60;
+    }
+
+    .index-panel.open {
+      display: grid;
+    }
+
+    .idx-btn {
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--ink-sub);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .idx-btn:hover, .idx-btn.current {
+      border-color: var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .idx-btn span {
+      font-weight: 700;
+      color: var(--ink);
+      margin-right: 6px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(17, 17, 17, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1380px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 82vh;
+      border: 1px solid #444;
+      background: #fff;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e5e5e5;
+      font-size: 13px;
+    }
+
+    .lightbox-close {
+      background: #ffffff;
+      color: #111111;
+      border: none;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 300;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 960px) {
+      html, body { overflow: auto; }
+      .deck-viewport { height: auto; min-height: 100vh; padding: 12px 12px 60px; }
+      .slide-sheet { width: 100%; height: auto; min-height: calc(100vh - 72px); }
+      .slide { position: relative; display: none; height: auto; padding: 24px 20px; }
+      .slide.active { display: flex; }
+      .split-grid, .split-grid.ref-left, .cover-layout, .cover-profile-top, .loop-steps, .stack-4-cols, .flow-6-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page {
+        size: 297mm 167mm;
+        margin: 0;
+      }
+      html, body {
+        width: 297mm;
+        height: auto;
+        overflow: visible !important;
+        background: #ffffff !important;
+      }
+      .deck-viewport {
+        padding: 0 !important;
+        display: block !important;
+        width: 297mm !important;
+        height: auto !important;
+        background: #ffffff !important;
+      }
+      .slide-sheet {
+        width: 297mm !important;
+        height: auto !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        width: 297mm !important;
+        height: 167mm !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .viewer-bar, .index-panel, .lightbox, .toast {
+        display: none !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck-viewport">
+    <div class="slide-sheet">
+
+      <!-- =========================================================
+           PAGE 01 : 표지
+      ========================================================== -->
+      <section class="slide active" data-title="표지 · 프로필 요약">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">PORTFOLIO PROPOSAL</span>
+            <span class="doc-cat">D2C Business &amp; Enterprise AX Leadership</span>
+          </div>
+          <span class="doc-pnum">01 / 14</span>
+        </header>
+
+        <div class="cover-layout">
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">마케팅 임원 · D2C 사업총괄 · AX 시스템 아키텍트</div>
+              <h1 class="cover-headline">
+                브랜드 매출 60억에서 300억 성장을<br />
+                함께 만든 실무형 리더, 허곤입니다.
+              </h1>
+              <p class="one-liner" style="margin-top: 8px;">
+                3개 기업 연속 자사몰 스케일업, 카테고리 킬러 기획, 20인 조직 구축,<br />
+                그리고 회사 GCP 세팅부터 6대 AI·ERP 자체 개발까지 직접 완수합니다.
+              </p>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">매출 성장</span>
+                <span class="point-val">전사 <strong>60억 → 250억+ (4.2배)</strong> 견인 · 3사 연속 자사몰 점프</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">히트 기획</span>
+                <span class="point-val">워킹화 <strong>70만 족</strong> · 칼로링 <strong>40만 족</strong> · 웨이든 <strong>연 27억</strong> 리빌딩</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">AX 내재화</span>
+                <span class="point-val">촬영 AI · 자체 상담톡 · 광고 AI · 글로벌 ERP (<strong>연 2.3억+ 절감</strong>)</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="cover-right-panel">
+            <div class="cover-profile-top">
+              <img src="assets/profile_photo.png" alt="허곤 프로필 사진" class="cover-portrait" />
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="padding-bottom:10px; border-bottom:1px solid var(--line);">
+                  <div style="font-size:11px; color:var(--ink-muted); margin-bottom:2px;">EXECUTIVE PROFILE</div>
+                  <div style="font-size:24px; font-weight:800;">허곤 (Heo Gon)</div>
+                  <div style="font-size:13.5px; color:var(--ink-sub); margin-top:2px;">지티에스글로벌 마케팅부 임원 (팀장)</div>
+                </div>
+                <div style="font-size:13px; line-height:1.7; color:var(--ink-sub);">
+                  <div><strong style="color:var(--ink);">경력.</strong> 총 9년+ (2020.05 ~ 재직중)</div>
+                  <div><strong style="color:var(--ink);">브랜드.</strong> 밸롭(BALLOP) · 웨이든(WAYDN)</div>
+                  <div><strong style="color:var(--ink);">수상기여.</strong> 교육부장관상 (사내 AI 단독 강사)</div>
+                  <div><strong style="color:var(--ink);">연락처.</strong> 010-7979-8007 · hgwsj87@gmail.com</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-strip cols-4">
+              <div class="kpi-cell em"><div class="k">전사 매출 성장</div><div class="v">4.2배 (61%)</div></div>
+              <div class="kpi-cell"><div class="k">주력 신발 판매</div><div class="v">110만 족+</div></div>
+              <div class="kpi-cell"><div class="k">마케팅 본부</div><div class="v">20명 총괄</div></div>
+              <div class="kpi-cell em"><div class="k">자체 AI 절감</div><div class="v">연 2.3억+</div></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 02 : 전사 매출 4.2배 성장
+      ========================================================== -->
+      <section class="slide" data-title="전사 성장 · 60억→250억+">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">01</span>
+            <span class="doc-cat">Enterprise Revenue Scale-Up</span>
+          </div>
+          <span class="doc-pnum">02 / 14</span>
+        </header>
+
+        <div class="split-grid">
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">지티에스글로벌 전사 성장 기여</div>
+              <div class="big-num">4.2배<small>연 매출 60억 → 250억+ (CAGR 61%)</small></div>
+              <h2 class="page-title">
+                자사몰·카테고리·조직을 결합해<br />
+                만들어낸 구조적 고속 성장
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">D2C 리뉴얼</span>
+                <span class="point-val">3개월 만에 자사몰 <strong>월 2,000만 → 2억 원(10배)</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">포트폴리오</span>
+                <span class="point-val">워킹화 · 칼로링 · 웨이든 주력 수익원 다각화</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">영업이익</span>
+                <span class="point-val">인하우스 전환 및 AI 개발로 <strong>연 2.3억+ 고정비 절감</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>연도별 전사 매출 스케일업 추이</strong>
+                <span>2020 – 2026 (단위: 억 원)</span>
+              </div>
+
+              <div style="flex:1; min-height:0; background:#fff; border:1px solid var(--line); display:flex; align-items:center; padding: 20px 28px;">
+                <svg viewBox="0 0 640 245" style="width:100%; height:100%;">
+                  <line x1="40" y1="200" x2="600" y2="200" stroke="#111111" stroke-width="1.5" />
+                  <line x1="40" y1="136" x2="600" y2="136" stroke="#eeeeee" stroke-width="1" />
+                  <line x1="40" y1="72" x2="600" y2="72" stroke="#eeeeee" stroke-width="1" />
+
+                  <rect x="82" y="152" width="86" height="48" fill="#d4d4d8" />
+                  <text x="125" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#3d3d3d">60억</text>
+                  <text x="125" y="224" text-anchor="middle" font-size="12.5" font-weight="600" fill="#767676">2020 (입사)</text>
+
+                  <rect x="222" y="104" width="86" height="96" fill="#9e9ea4" />
+                  <text x="265" y="93" text-anchor="middle" font-size="13" font-weight="600" fill="#3d3d3d">카테고리 확장</text>
+                  <text x="265" y="224" text-anchor="middle" font-size="12.5" font-weight="600" fill="#767676">2021–2022</text>
+
+                  <rect x="362" y="46" width="86" height="154" fill="#3d3d3d" />
+                  <text x="405" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#111111">250억</text>
+                  <text x="405" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">2023 (4.2배)</text>
+
+                  <rect x="502" y="26" width="86" height="174" fill="#111111" />
+                  <text x="545" y="15" text-anchor="middle" font-size="16" font-weight="800" fill="#111111">300억 도약</text>
+                  <text x="545" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">2026 AX 체제</text>
+
+                  <polyline points="125,147 265,99 405,41 545,21" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="4 4" />
+                </svg>
+              </div>
+
+              <div class="kpi-strip">
+                <div class="kpi-cell em"><div class="k">연평균 성장률</div><div class="v">CAGR 61%</div></div>
+                <div class="kpi-cell"><div class="k">주력 신발 누적 판매</div><div class="v">110만 족+</div></div>
+                <div class="kpi-cell"><div class="k">인하우스 조직 확장</div><div class="v">5인 → 20인</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 03 : 3개 기업 연속 D2C 점프
+      ========================================================== -->
+      <section class="slide" data-title="3연속 D2C 스케일업">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">02</span>
+            <span class="doc-cat">Repeatable D2C Growth Formula</span>
+          </div>
+          <span class="doc-pnum">03 / 14</span>
+        </header>
+
+        <div class="split-grid ref-left">
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>재직 3개 기업 연속 자사몰 스케일업 실적 비교</strong>
+                <span>2017 – 2026 Track Record</span>
+              </div>
+
+              <div class="bar-board">
+                <div class="bar-row-card">
+                  <div class="bar-row-top">
+                    <div class="bar-company">01. 리바디 (세계로인터내셔널) <span>2017.12 – 2018.12</span></div>
+                    <div class="bar-multiple">300배 성장</div>
+                  </div>
+                  <div class="bar-visual-line">
+                    <span>월 100만 → <strong>3억 원</strong></span>
+                    <div class="track-line"><div class="track-fill" style="width: 90%; background:#666666;"></div></div>
+                  </div>
+                  <div class="bar-subnote">초기 셋업 3개월 만에 달성 · 월 광고비 100만 → 2억 규모 스케일업 · 1+1 패키지 기획</div>
+                </div>
+
+                <div class="bar-row-card">
+                  <div class="bar-row-top">
+                    <div class="bar-company">02. 크리츠 (에어워크서프 · 제인코트 · 티막) <span>2019.01 – 2020.05</span></div>
+                    <div class="bar-multiple">월 최고 9억 원</div>
+                  </div>
+                  <div class="bar-visual-line">
+                    <span>자사몰 비중 <strong>70%</strong></span>
+                    <div class="track-line"><div class="track-fill" style="width: 95%; background:#383838;"></div></div>
+                  </div>
+                  <div class="bar-subnote">외부 유통몰 99% 구조를 D2C로 전환 · 2019 카페24 수영복 입점사 매출 5위</div>
+                </div>
+
+                <div class="bar-row-card active-card">
+                  <div class="bar-row-top">
+                    <div class="bar-company">03. 지티에스글로벌 (밸롭 · 웨이든) <span>2020.05 – 현재</span></div>
+                    <div class="bar-multiple">10배 (+900%)</div>
+                  </div>
+                  <div class="bar-visual-line">
+                    <span>월 2천만 → <strong>2억 원</strong></span>
+                    <div class="track-line"><div class="track-fill" style="width: 100%;"></div></div>
+                  </div>
+                  <div class="bar-subnote">리뉴얼 3개월 만에 자사몰 10배 성장 &amp; 웨이든 연 매출 10억 → 27억(+170%) 확대</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">검증된 D2C 성장 방정식</div>
+              <div class="big-num">3연속<small>3개월 내 자사몰 매출 급성장 재현</small></div>
+              <h2 class="page-title">
+                외부몰 의존 구조를 탈피해<br />
+                수익성과 고객 자산을 동시에 확보
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">전환율 개선</span>
+                <span class="point-val">UX·진열 전면 개편 및 <strong>1+1 패키지 객단가 상승</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">효율 확장</span>
+                <span class="point-val">소액 소재 검증 후 <strong>ROAS 중심 예산 스케일업</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">리텐션 구조</span>
+                <span class="point-val">등급제 · 포토리뷰(크리마) · <strong>온사이트 CRM 정착</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 04 : 20인 인하우스 조직 & 자사몰 전체 화면
+      ========================================================== -->
+      <section class="slide" data-title="조직 리더십 · 20인 인하우스">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">03</span>
+            <span class="doc-cat">In-House Organization &amp; Process</span>
+          </div>
+          <span class="doc-pnum">04 / 14</span>
+        </header>
+
+        <div class="split-grid">
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">대행사 의존도 0%의 실행 조직</div>
+              <div class="big-num">20명<small>5인 신규 팀에서 20인 본부로 확장 총괄</small></div>
+              <h2 class="page-title">
+                광고·콘텐츠·디자인·CRM을<br />
+                100% 사내 역량으로 내재화
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">퍼포먼스</span>
+                <span class="point-val">대행사 외주 중단, <strong>광고 기획·집행·분석 내재화</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">자체 제작</span>
+                <span class="point-val">구성원 <strong>촬영·기획·영상 편집 교육</strong> 및 스튜디오화</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">AI 리터러시</span>
+                <span class="point-val"><strong>사내 AI 단독 강사</strong> 수행 → <strong>‘교육부장관상’</strong> 견인</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>인하우스 본부가 직접 운영하는 밸롭 공식 자사몰 전체 화면</strong>
+                <span>https://ballop.co.kr · 클릭 시 확대</span>
+              </div>
+
+              <div class="shot-box" onclick="openLightbox('assets/ballop_mall_hero.png', '밸롭 공식 자사몰(ballop.co.kr) 메인 화면')">
+                <img src="assets/ballop_mall_hero.png" alt="밸롭 공식몰 메인 화면" />
+              </div>
+
+              <div class="kpi-strip cols-5">
+                <div class="kpi-cell" style="padding:9px 10px;"><div class="k">01 MD</div><div class="v" style="font-size:13px;">상품·발주</div></div>
+                <div class="kpi-cell" style="padding:9px 10px;"><div class="k">02 Design</div><div class="v" style="font-size:13px;">자사몰 UX</div></div>
+                <div class="kpi-cell" style="padding:9px 10px;"><div class="k">03 Content</div><div class="v" style="font-size:13px;">촬영·AI화보</div></div>
+                <div class="kpi-cell" style="padding:9px 10px;"><div class="k">04 Ad</div><div class="v" style="font-size:13px;">퍼포먼스</div></div>
+                <div class="kpi-cell em" style="padding:9px 10px;"><div class="k">05 CS·CRM</div><div class="v" style="font-size:13px;">자체 상담톡</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 05 : 칼로링 지압슬리퍼 40만 족 (잘림 없는 온전한 화면!)
+      ========================================================== -->
+      <section class="slide" data-title="상품 기획 · 칼로링 40만 족">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">04</span>
+            <span class="doc-cat">Product Planning — Caloring Slipper</span>
+          </div>
+          <span class="doc-pnum">05 / 14</span>
+        </header>
+
+        <div class="split-grid ref-left">
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>밸롭 공식몰 BEST SELLER — 여성용 지압슬리퍼 ‘칼로링’</strong>
+                <span>자사몰 단일 실구매 리뷰 39,913건 · 클릭 시 확대</span>
+              </div>
+
+              <div class="shot-box" onclick="openLightbox('assets/ballop_bestseller_caloring.png', '밸롭 공식몰 BEST SELLER — 여성용 지압슬리퍼 칼로링 (리뷰 39,913건)')">
+                <img src="assets/ballop_bestseller_caloring.png" alt="칼로링 지압슬리퍼 베스트셀러 캡처" />
+              </div>
+
+              <div class="shot-caption-bar">
+                <strong>여성용 지압슬리퍼 칼로링 — 자사몰 실구매 리뷰 39,913건 돌파</strong>
+                <span>개발 아이디어 제안 · USP 설계 · 마케팅 총괄</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">개발 아이디어 제안부터 흥행까지</div>
+              <div class="big-num">40만 족<small>출시 후 3년간 누적 판매량</small></div>
+              <h2 class="page-title">
+                ‘칼로링 지압슬리퍼’ 기획,<br />
+                니치 시장 선점 및 캐시카우 육성
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">수요 발굴</span>
+                <span class="point-val">투박한 기존 지압화 대신 <strong>여성 부기·다이어트 수요</strong> 포착</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">USP 설계</span>
+                <span class="point-val">일상 착용 감성 디자인 + <strong>‘족침 형태’ 차별화 지압</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">검증된 흥행</span>
+                <span class="point-val">누적 <strong>40만 족 판매</strong> · 자사몰 리뷰 <strong>약 4만 건</strong> 달성</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 06 : 워킹화 카테고리 킬러 70만 족
+      ========================================================== -->
+      <section class="slide" data-title="카테고리 전략 · 워킹화 70만 족">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">05</span>
+            <span class="doc-cat">Category Killer — Walking Shoes</span>
+          </div>
+          <span class="doc-pnum">06 / 14</span>
+        </header>
+
+        <div class="split-grid">
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">계절성 한계를 극복한 주력 카테고리</div>
+              <div class="big-num">70만 족<small>5년간 워킹화 제품군 누적 판매량</small></div>
+              <h2 class="page-title">
+                여름 아쿠아슈즈 편중을 넘어,<br />
+                365일 팔리는 스테디셀러 안착
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">구조 전환</span>
+                <span class="point-val">여름 성수기 단일 의존 → <strong>연중 판매 워킹화 다각화</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">풀스택 전개</span>
+                <span class="point-val">포지셔닝 · 상세페이지 · 체험단 · PPL · <strong>광고·CRM 통합</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">핵심 성과</span>
+                <span class="point-val"><strong>누적 70만 족 돌파</strong> 및 브랜드 대표 코어 라인업 확립</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>밸롭 주력 워킹화 캠페인 및 자사몰 화면 (티바트 프라임)</strong>
+                <span>클릭 시 확대</span>
+              </div>
+
+              <div class="shot-box" onclick="openLightbox('assets/ballop_care_widget.png', '밸롭 주력 워킹화 라인업 티바트 프라임 및 자사몰 라이브 화면')">
+                <img src="assets/ballop_care_widget.png" alt="밸롭 워킹화 티바트 프라임" />
+              </div>
+
+              <div class="kpi-strip cols-2">
+                <div class="kpi-cell"><div class="k">개편 전 (Before)</div><div class="v" style="color:var(--ink-muted);">여름 아쿠아슈즈 매출 편중</div></div>
+                <div class="kpi-cell em"><div class="k">개편 후 (After)</div><div class="v">사계절 워킹화 코어 안착</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 07 : 짐웨어 웨이든 리빌딩 +170%
+      ========================================================== -->
+      <section class="slide" data-title="브랜드 리빌딩 · 웨이든 +170%">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">06</span>
+            <span class="doc-cat">Brand Turnaround — WAYDN</span>
+          </div>
+          <span class="doc-pnum">07 / 14</span>
+        </header>
+
+        <div class="split-grid ref-left">
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>짐웨어 브랜드 ‘웨이든(WAYDN)’ 공식몰 전체 화면</strong>
+                <span>https://waydn.co.kr · 클릭 시 확대</span>
+              </div>
+
+              <div class="shot-box dark-pad" onclick="openLightbox('assets/waydn_mall_hero.png', '웨이든(waydn.co.kr) 공식몰 메인 및 우측 하단 자체 상담톡 연동 화면')">
+                <img src="assets/waydn_mall_hero.png" alt="웨이든 공식몰 캡처" />
+              </div>
+
+              <div class="shot-caption-bar">
+                <strong>아티스트·선수 콜라보 드롭 &amp; 우측 하단 자체 상담톡(WAYDN CARE) 라이브</strong>
+                <span>연 매출 10억 → 27억 원 확대</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">조직 재건 및 브랜드 리포지셔닝</div>
+              <div class="big-num">+170%<small>연 매출 10억 원 → 27억 원 (2.7배 확대)</small></div>
+              <h2 class="page-title">
+                짐웨어 ‘웨이든’ 리빌딩,<br />
+                단순 판매에서 팬덤 커뮤니티로
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">위기 수습</span>
+                <span class="point-val">핵심 인력 이탈 직후 <strong>조직 재구성 및 운영 총괄</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">팬덤 구축</span>
+                <span class="point-val">선수 앰버서더 운영 및 <strong>성수동 오프라인 팬미팅</strong> 기획</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">고속 성장</span>
+                <span class="point-val">브랜드 충성도 강화로 <strong>연 매출 27억 원 규모</strong> 달성</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 08 : 전사 AX 밸류체인 6대 시스템 도식
+      ========================================================== -->
+      <section class="slide" data-title="전사 AX · 6대 사내 시스템 도식">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">07</span>
+            <span class="doc-cat">Enterprise AX Architecture</span>
+          </div>
+          <span class="doc-pnum">08 / 14</span>
+        </header>
+
+        <div class="split-grid">
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">전 밸류체인 자체 소프트웨어 구축</div>
+              <div class="big-num">6대 시스템<small>외주 없이 직접 기획·개발·상용화</small></div>
+              <h2 class="page-title">
+                디자인·발주·촬영·광고·CS·ERP를<br />
+                관통하는 자체 디지털 운영 환경
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">개발 외주 0</span>
+                <span class="point-val">현업 병목을 즉시 해결하는 <strong>인하우스 직접 개발</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">고정비 절감</span>
+                <span class="point-val">촬영·상담 솔루션 대체만으로 <strong>연 2.3억 원+ 절감</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">SaaS 독립</span>
+                <span class="point-val">외부 솔루션 종속 탈피 및 전 부서 데이터 연결</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>밸류체인 단계별 자체 구축 6대 AI · ERP 시스템 맵</strong>
+                <span>R&amp;D → SCM → Content → Ad → CS/CRM → Global ERP</span>
+              </div>
+
+              <div class="flow-6-grid">
+                <div class="flow-card">
+                  <div class="flow-num"><span>01 · R&amp;D</span><span>리드타임 단축</span></div>
+                  <div>
+                    <h4>AI 제품 디자인 개발</h4>
+                    <p>신제품 기획 단계 생성형 AI 디자인 시안 도출</p>
+                  </div>
+                  <div class="flow-foot">신상품 기획 → 시안 즉시 시각화</div>
+                </div>
+
+                <div class="flow-card">
+                  <div class="flow-num"><span>02 · SCM / MD</span><span>재고 최적화</span></div>
+                  <div>
+                    <h4>기획MD 발주 예측 AI</h4>
+                    <p>판매·시즌·재고 추이 기반 적정 발주량 산출</p>
+                  </div>
+                  <div class="flow-foot">결품 방지 · 악성 재고 리스크 축소</div>
+                </div>
+
+                <div class="flow-card strong">
+                  <div class="flow-num"><span>03 · STUDIO</span><span>연 2억 절감</span></div>
+                  <div>
+                    <h4>밸롭 상업 촬영 AI</h4>
+                    <p>화보·착용컷·호리존 장당 약 200원 자체 제작</p>
+                  </div>
+                  <div class="flow-foot">기존 촬영·제작비 80% 이상 절감</div>
+                </div>
+
+                <div class="flow-card">
+                  <div class="flow-num"><span>04 · ADTECH</span><span>API 동시 제어</span></div>
+                  <div>
+                    <h4>AI 광고 × 쇼핑몰 루프</h4>
+                    <p>원가·재고 연동 광고 및 몰 진열 동시 개선</p>
+                  </div>
+                  <div class="flow-foot">Daily 5-Step 자동 진단 · 반영</div>
+                </div>
+
+                <div class="flow-card strong">
+                  <div class="flow-num"><span>05 · CS / CRM</span><span>연 3,200만 절감</span></div>
+                  <div>
+                    <h4>자체 상담톡 + 온사이트 CRM</h4>
+                    <p>채널톡 대체 멀티 브랜드 상담·CRM 라이브</p>
+                  </div>
+                  <div class="flow-foot">연 3,500만 → 300만 원(91%↓)</div>
+                </div>
+
+                <div class="flow-card">
+                  <div class="flow-num"><span>06 · FINANCE</span><span>다국가 · 번역</span></div>
+                  <div>
+                    <h4>글로벌 실시간 번역 ERP</h4>
+                    <p>인도네시아 진출 대응 다국가 회계·번역 구축</p>
+                  </div>
+                  <div class="flow-foot">해외 법인 ↔ 본사 실시간 통합 회계</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 09 : AI 풀스택 엔지니어링 & GCP 배포 역량 도식
+      ========================================================== -->
+      <section class="slide" data-title="AI 엔지니어링 · GCP · 라이브 배포">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">08</span>
+            <span class="doc-cat">Full-Stack AI &amp; Cloud Infrastructure</span>
+          </div>
+          <span class="doc-pnum">09 / 14</span>
+        </header>
+
+        <div class="split-grid ref-left">
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>개발 환경부터 클라우드 서버·도메인 라이브까지 1인 실행 파이프라인</strong>
+                <span>End-to-End Engineering Stack</span>
+              </div>
+
+              <div class="stack-4-cols">
+                <div class="stack-col">
+                  <div>
+                    <div style="font-size:11px; font-weight:700; color:var(--ink-muted);">STAGE 01</div>
+                    <div style="font-size:15px; font-weight:800; margin-top:4px;">개발·에이전트 환경</div>
+                  </div>
+                  <div class="stack-items">
+                    <div class="stack-chip">VS Code 직접 작업</div>
+                    <div class="stack-chip">터미널 CLI 제어</div>
+                    <div class="stack-chip">Google Antigravity</div>
+                    <div class="stack-chip">AI 데스크톱 앱 운용</div>
+                  </div>
+                  <div style="font-size:11px; color:var(--ink-muted); border-top:1px solid var(--line-light); padding-top:8px;">실전 에디터·CLI 구축 노하우</div>
+                </div>
+
+                <div class="stack-col">
+                  <div>
+                    <div style="font-size:11px; font-weight:700; color:var(--ink-muted);">STAGE 02</div>
+                    <div style="font-size:15px; font-weight:800; margin-top:4px;">프로토콜·아키텍처</div>
+                  </div>
+                  <div class="stack-items">
+                    <div class="stack-chip">Frontend UI 구현</div>
+                    <div class="stack-chip">Backend · DB 설계</div>
+                    <div class="stack-chip">MCP 개념·실무 연동</div>
+                    <div class="stack-chip">Gemini · REST API</div>
+                  </div>
+                  <div style="font-size:11px; color:var(--ink-muted); border-top:1px solid var(--line-light); padding-top:8px;">클라이언트 ↔ 서버 ↔ AI 직결</div>
+                </div>
+
+                <div class="stack-col em">
+                  <div>
+                    <div style="font-size:11px; font-weight:700; color:var(--ink);">STAGE 03</div>
+                    <div style="font-size:15px; font-weight:800; margin-top:4px;">클라우드·서버 구축</div>
+                  </div>
+                  <div class="stack-items">
+                    <div class="stack-chip"><strong>회사 GCP 직접 세팅</strong></div>
+                    <div class="stack-chip">GCP 권한·인프라 운영</div>
+                    <div class="stack-chip">서버리스·웹서버 구축</div>
+                    <div class="stack-chip">보안·환경변수 관리</div>
+                  </div>
+                  <div style="font-size:11px; font-weight:700; color:var(--ink); border-top:1px solid var(--line-light); padding-top:8px;">전사 클라우드 환경 자체 운영</div>
+                </div>
+
+                <div class="stack-col em">
+                  <div>
+                    <div style="font-size:11px; font-weight:700; color:var(--ink);">STAGE 04</div>
+                    <div style="font-size:15px; font-weight:800; margin-top:4px;">도메인·상용 라이브</div>
+                  </div>
+                  <div class="stack-items">
+                    <div class="stack-chip">도메인 · DNS · SSL 연결</div>
+                    <div class="stack-chip">자사몰 스크립트 실장</div>
+                    <div class="stack-chip">실서비스 트래픽 운영</div>
+                    <div class="stack-chip">즉시 배포 · 롤백 대응</div>
+                  </div>
+                  <div style="font-size:11px; font-weight:700; color:var(--ink); border-top:1px solid var(--line-light); padding-top:8px;">외주 없이 현업 즉시 상용화</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">프롬프트 활용을 넘어선 실전 엔지니어링</div>
+              <div class="big-num">0 → LIVE<small>기획 · 코딩 · GCP · 도메인 · 배포 완결</small></div>
+              <h2 class="page-title">
+                에디터·CLI·MCP부터 GCP 구축과<br />
+                실서비스 오픈까지 직접 완수
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">에디터·CLI</span>
+                <span class="point-val"><strong>VS Code · CLI · Antigravity</strong> 실무 구축 노하우</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">풀스택·MCP</span>
+                <span class="point-val"><strong>프론트·백엔드 구조 이해</strong> 및 <strong>MCP · API</strong> 직접 연동</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">GCP·배포</span>
+                <span class="point-val"><strong>회사 GCP 직접 세팅·운영</strong>, 도메인 연결~라이브 적용</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 10 : AI 기반 퍼포먼스 광고 & 쇼핑몰 동시 고도화 프로세스 도식
+      ========================================================== -->
+      <section class="slide" data-title="AI 광고 × 쇼핑몰 5단계 프로세스">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">09</span>
+            <span class="doc-cat">AI Performance Ad &amp; Store Optimization Loop</span>
+          </div>
+          <span class="doc-pnum">10 / 14</span>
+        </header>
+
+        <div class="split-grid">
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">단순 리포트를 넘어선 실행형 AI 체계</div>
+              <div class="big-num">5-STEP<small>Daily Closed-Loop 자동 고도화</small></div>
+              <h2 class="page-title">
+                ‘광고 세팅’과 ‘팔리는 몰 환경’을<br />
+                API로 동시에 고치는 일일 프로세스
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">교차 감사</span>
+                <span class="point-val"><strong>실결제·원가 마진·옵션 재고</strong> 스캔으로 누수 적발</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">합동 추론</span>
+                <span class="point-val"><strong>멀티 AI(메인 × Astra) 교차 검증</strong>으로 착시 차단</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">승인·반영</span>
+                <span class="point-val">담당자 승인 즉시 <strong>광고 + 쇼핑몰 진열 API 동시 제어</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>AI 광고 × 쇼핑몰 전환 환경 고도화 5단계 일일 운영 아키텍처</strong>
+                <span>Human-in-the-Loop &amp; API Direct Control</span>
+              </div>
+
+              <div class="loop-diagram-wrap">
+                <!-- 1층: 입력 데이터 3축 -->
+                <div class="loop-inputs">
+                  <div class="input-pill">광고 매체 · 키워드 API <span>INPUT 01</span></div>
+                  <div class="input-pill">몰 진열 · 옵션재고 · 태그 <span>INPUT 02</span></div>
+                  <div class="input-pill">실결제 · 원가 순마진 DB <span>INPUT 03</span></div>
+                </div>
+
+                <!-- 2층: 5단계 순환 프로세스 -->
+                <div class="loop-steps">
+                  <div class="loop-node">
+                    <div class="loop-step-id">STEP 01 · 진단</div>
+                    <h5>전수 교차 스캔</h5>
+                    <p>실결제·순마진·옵션 재고 대조,<br />품절 랜딩·역마진 누수 적발</p>
+                  </div>
+
+                  <div class="loop-node">
+                    <div class="loop-step-id">STEP 02 · 검증</div>
+                    <h5>멀티 AI 합동 추론</h5>
+                    <p>메인 모델 × 고추론 모델(Astra)<br />원가·집계 왜곡 합동 교차 검증</p>
+                  </div>
+
+                  <div class="loop-node gate">
+                    <div class="loop-step-id">STEP 03 · 승인 게이트</div>
+                    <h5>사전 승인 · API 반영</h5>
+                    <p>Before/After 제시 후 승인 즉시<br /><strong>몰 환경 + 광고 API 동시 실행</strong></p>
+                  </div>
+
+                  <div class="loop-node">
+                    <div class="loop-step-id">STEP 04 · 검수</div>
+                    <h5>시각 캡처 &amp; 기록</h5>
+                    <p>반영 직후 화면 자동 캡처 검증,<br />변경 사유·목표 체크포인트 기록</p>
+                  </div>
+
+                  <div class="loop-node">
+                    <div class="loop-step-id">STEP 05 · 진화</div>
+                    <h5>익일 채점 &amp; Wave</h5>
+                    <p>직전 목표 대비 성적표 자동 채점,<br />익일 다음 Wave 개선안 도출</p>
+                  </div>
+                </div>
+
+                <!-- 3층: API 동시 실행 대상 (쇼핑몰 + 광고) -->
+                <div class="loop-dual-target">
+                  <div class="target-box">
+                    <strong>API 동시 실행 ① 쇼핑몰 전환 환경</strong>
+                    주력 상품 골든존 배치 · 품절 자동 하단 정렬 · 번들/무료배송 설계 · 검색태그 보강
+                  </div>
+                  <div class="target-box">
+                    <strong>API 동시 실행 ② 퍼포먼스 광고 정밀 개편</strong>
+                    무전환·역마진 차단 · 재고 100% 직랜딩 · 비과장 소비자 언어 소재 <span class="nw">(즉시 롤백)</span>
+                  </div>
+                </div>
+
+                <!-- 4층: 순환 루프 바 -->
+                <div class="loop-feedback-bar">
+                  <span>CLOSED-LOOP EVOLUTION</span>
+                  <span>Step 05 익일 성적표 채점 → Step 01 다음 날 전수 진단 기준으로 매일 누적 진화 ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 11 : AX 실증 01 — 자체 상담톡 & 온사이트 CRM (잘림 없는 전체 뷰)
+      ========================================================== -->
+      <section class="slide" data-title="AX 실증 1 · 자체 상담톡 라이브">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">10</span>
+            <span class="doc-cat">AX Live Proof 01 — In-House CS &amp; Onsite CRM</span>
+          </div>
+          <span class="doc-pnum">11 / 14</span>
+        </header>
+
+        <div class="split-grid ref-left">
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>자체 개발 통합 상담 오피스(`BALLOP CARE`) 전체 화면 &amp; 고객 위젯</strong>
+                <span>개인정보 이중 블러 완료 · 클릭 시 확대</span>
+              </div>
+
+              <div class="cs-proof-layout">
+                <div class="shot-box" style="flex: 1.35;" onclick="openLightbox('assets/ballop_care_office.png', '자체 개발 BALLOP CARE 통합 상담 어드민 오피스 (고객·상담원 개인정보 블러 완료)')">
+                  <img src="assets/ballop_care_office.png" alt="자체 상담톡 어드민 전체 화면" />
+                </div>
+
+                <div style="flex: 0.72; min-height: 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 10px;">
+                  <div class="shot-box" onclick="openLightbox('assets/ballop_care_widget.png', '밸롭 자사몰 우측 하단에 실제 라이브된 고객 상담 위젯')">
+                    <img src="assets/ballop_care_widget_zoom.png" alt="밸롭 자사몰 고객 상담 위젯 클로즈업" />
+                  </div>
+                  <div class="kpi-cell em" style="display:flex; flex-direction:column; justify-content:center; gap:6px; padding:14px 16px;">
+                    <div class="k">LIVE ARCHITECTURE</div>
+                    <div class="v" style="white-space:normal; font-size:14px; line-height:1.4;">밸롭 · 웨이든 양대 자사몰 동시 탑재 및 온사이트 CRM 통합 가동</div>
+                    <div class="s">클릭 시 각 화면 고해상도 확대 가능</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">채널톡 완전 대체 자체 솔루션</div>
+              <div class="big-num">-91.4%<small>연간 3,500만 원 → 300만 원으로 절감</small></div>
+              <h2 class="page-title">
+                밸롭·웨이든 자체 상담톡 구축,<br />
+                온사이트 CRM까지 통합 라이브
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">통합 데스크</span>
+                <span class="point-val">AI 1차 자동응대 · 상담원 이관 · 주문 조회 연동</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">온사이트</span>
+                <span class="point-val">방문 고객 행동 기반 <strong>개인화 CRM 기능 탑재</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">비용 절감</span>
+                <span class="point-val">외부 SaaS 해지 및 <strong>연 3,200만 원 고정비 절감</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 12 : AX 실증 02 — 촬영 AI 연 2억 절감 & MD 발주 예측
+      ========================================================== -->
+      <section class="slide" data-title="AX 실증 2 · 촬영 AI 연 2억 절감">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">11</span>
+            <span class="doc-cat">AX Live Proof 02 — Visual Studio AI &amp; MD Forecast</span>
+          </div>
+          <span class="doc-pnum">12 / 14</span>
+        </header>
+
+        <div class="split-grid">
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">콘텐츠 제작비 및 재고 리스크 혁신</div>
+              <div class="big-num">연 2억↓<small>기존 촬영·제작비 80% 이상 절감</small></div>
+              <h2 class="page-title">
+                장당 200원 자체 촬영 AI 구축,<br />
+                기획MD 재고·발주 예측 시스템화
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">촬영 AI</span>
+                <span class="point-val">화보·모델 착용컷·호리존 <strong>장당 약 200원 자체 생성</strong></span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">속도 혁신</span>
+                <span class="point-val">장소·모델 섭외 없이 즉시 제작해 소재 테스트 가속</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">기획MD AI</span>
+                <span class="point-val"><strong>재고 분석·발주 예측 프로그램</strong>으로 결품·재고 축소</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>외주 오프라인 촬영 vs 자체 구축 Gemini 촬영 AI 비용·프로세스 비교</strong>
+                <span>In-House Commercial Visual Pipeline</span>
+              </div>
+
+              <div class="bar-board">
+                <div class="bar-row-card">
+                  <div class="bar-row-top">
+                    <div class="bar-company">기존 오프라인 촬영 <span>스튜디오 · 모델 · 헤어메이크업 · 로케이션</span></div>
+                    <div class="bar-multiple" style="color:var(--ink-muted);">고비용 · 수주 소요</div>
+                  </div>
+                  <div class="bar-visual-line">
+                    <span>비용 지수 <strong>100%</strong></span>
+                    <div class="track-line"><div class="track-fill" style="width: 100%; background:#b5b5ba;"></div></div>
+                  </div>
+                  <div class="bar-subnote">시즌별 반복 외주 촬영비 발생 및 기상·장소·섭외 일정 병목</div>
+                </div>
+
+                <div class="bar-row-card active-card">
+                  <div class="bar-row-top">
+                    <div class="bar-company">밸롭 자체 촬영 AI <span>제품 연출컷 · 브랜드 화보 · 모델 착용컷 · 호리존</span></div>
+                    <div class="bar-multiple">장당 약 200원 (연 2억 절감)</div>
+                  </div>
+                  <div class="bar-visual-line">
+                    <span>비용 지수 <strong>20% 이하</strong></span>
+                    <div class="track-line"><div class="track-fill" style="width: 18%;"></div></div>
+                  </div>
+                  <div class="bar-subnote">Gemini API 연동 자체 스튜디오 구축 → 다품종 상세·광고 비주얼 즉시 대량 생산</div>
+                </div>
+              </div>
+
+              <div class="kpi-strip cols-2">
+                <div class="kpi-cell em"><div class="k">R&amp;D 제품 디자인 AI</div><div class="v">신제품 기획 시안 도출 속도 향상</div></div>
+                <div class="kpi-cell em"><div class="k">SCM · 기획MD 발주 AI</div><div class="v">판매·시즌 데이터 기반 적정 발주 예측</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 13 : 글로벌 · 실시간 번역 ERP · VC IR · 커리어
+      ========================================================== -->
+      <section class="slide" data-title="글로벌 · 번역 ERP · IR · 경력">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">12</span>
+            <span class="doc-cat">Global Business, ERP, VC IR &amp; Career History</span>
+          </div>
+          <span class="doc-pnum">13 / 14</span>
+        </header>
+
+        <div class="split-grid ref-left">
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>글로벌 사업 · 투자유치 · 정부과제 성과 및 9년+ 경력 타임라인</strong>
+                <span>2016 – Present</span>
+              </div>
+
+              <div class="kpi-strip cols-2">
+                <div class="kpi-cell em">
+                  <div class="k">유럽 라이선스 협상</div>
+                  <div class="v">독일 DACH 5년 독점·로열티 계약</div>
+                </div>
+                <div class="kpi-cell em">
+                  <div class="k">해외 법인 인프라</div>
+                  <div class="v">인도네시아 실시간 번역 회계 ERP</div>
+                </div>
+                <div class="kpi-cell">
+                  <div class="k">VC 투자유치 (IR)</div>
+                  <div class="v">아주IB투자 내부 검토·승인 단계</div>
+                </div>
+                <div class="kpi-cell">
+                  <div class="k">정부 지원사업 (2021–2024)</div>
+                  <div class="v">선도기업 · 글로벌 강소기업 총괄</div>
+                </div>
+              </div>
+
+              <div class="bar-board" style="gap: 8px;">
+                <div class="bar-row-card active-card" style="padding: 12px 16px;">
+                  <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+                    <strong>지티에스글로벌 · 마케팅부 임원 (밸롭·웨이든 총괄)</strong>
+                    <strong>2020.05 – 재직중</strong>
+                  </div>
+                  <div style="font-size:12px; color:var(--ink-sub); margin-top:3px;">전사 60억→250억+ 성장 · 20인 본부 · GCP 및 6대 AI·번역 ERP 구축 · 장관상 기여</div>
+                </div>
+
+                <div class="bar-row-card" style="padding: 11px 16px;">
+                  <div style="display:flex; justify-content:space-between; font-size:13px;">
+                    <strong>(주)크리츠 · 온라인부 대리 (에어워크서프·제인코트·티막)</strong>
+                    <span style="color:var(--ink-muted);">2019.01 – 2020.05</span>
+                  </div>
+                  <div style="font-size:11.8px; color:var(--ink-muted); margin-top:2px;">자사몰 비중 70% 전환 · 월 최고 9억 · 경리·성훈 캠페인 &amp; 하와이 로케이션 촬영</div>
+                </div>
+
+                <div class="bar-row-card" style="padding: 11px 16px;">
+                  <div style="display:flex; justify-content:space-between; font-size:13px;">
+                    <strong>(주)세계로인터내셔널 · 광고/홍보 팀장 (리바디 총괄)</strong>
+                    <span style="color:var(--ink-muted);">2017.12 – 2018.12</span>
+                  </div>
+                  <div style="font-size:11.8px; color:var(--ink-muted); margin-top:2px;">3개월 만에 자사몰 월 100만 → 3억(300배) · 에이핑크 캠페인 &amp; 월 2억 광고 운영</div>
+                </div>
+
+                <div class="bar-row-card" style="padding: 11px 16px;">
+                  <div style="display:flex; justify-content:space-between; font-size:13px;">
+                    <strong>미네랄바이오 · 마케팅팀 대리 (주임연구원)</strong>
+                    <span style="color:var(--ink-muted);">2016.07 – 2016.09</span>
+                  </div>
+                  <div style="font-size:11.8px; color:var(--ink-muted); margin-top:2px;">M&amp;A 검토용 3개년 매출·원가·영업이익·순이익 로우데이터 피벗 구축</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">마케팅을 넘어선 사업가형 스코프</div>
+              <div class="big-num" style="font-size: clamp(32px, 3.2vw, 48px);">GLOBAL · IR<small>독점계약 협상 · 해외 ERP · 투자유치 PT</small></div>
+              <h2 class="page-title">
+                해외 파트너십부터 재무 ERP·IR까지<br />
+                경영진의 시각으로 완수하는 리더
+              </h2>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">번역 ERP</span>
+                <span class="point-val">인도네시아 진출 후 <strong>다국가·실시간 번역 회계 ERP</strong> 구축</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">독점 타결</span>
+                <span class="point-val">결렬 위기 협상 주도로 <strong>베어풋 DACH 5년 독점계약</strong> 성사</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">IR · 과제</span>
+                <span class="point-val"><strong>아주IB투자 승인 단계 IR</strong> 및 4개년 정부 지원사업 총괄</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 14 : 입사 후 실행 로드맵 & Contact
+      ========================================================== -->
+      <section class="slide" data-title="실행 로드맵 & 연락처">
+        <header class="doc-header">
+          <div class="doc-header-left">
+            <span class="doc-index">13</span>
+            <span class="doc-cat">Execution Roadmap &amp; Contact</span>
+          </div>
+          <span class="doc-pnum">14 / 14</span>
+        </header>
+
+        <div class="split-grid">
+          <div class="pane-desc">
+            <div class="desc-head">
+              <div class="kicker">입사 후 실행 제안</div>
+              <h2 class="page-title" style="font-size: clamp(21px, 1.95vw, 29px);">
+                고정비 부담 없이 브랜드 경쟁력을<br />
+                온라인 매출과 영업이익으로 전환합니다
+              </h2>
+              <p class="one-liner">
+                대규모 충원이나 대행사 의존 없이 직접 실행해 숫자로 먼저 검증하고,<br />
+                자체 AI 시스템을 이식해 고수익 인하우스 구조를 정착시키겠습니다.
+              </p>
+            </div>
+
+            <div class="point-list">
+              <div class="point-row">
+                <span class="point-key">Phase 01</span>
+                <span class="point-val"><strong>1–3개월:</strong> 수익성 진단, 히어로 상품 선정, 자사몰 풀퍼널 직결</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">Phase 02</span>
+                <span class="point-val"><strong>3–6개월:</strong> CAC·LTV 검증 확장 및 촬영·상담·광고 AI 이식</span>
+              </div>
+              <div class="point-row">
+                <span class="point-key">Phase 03</span>
+                <span class="point-val"><strong>6개월+:</strong> 표준 프로세스 구축 및 자생 성장 인하우스 본부 완성</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-ref">
+            <div class="visual-stage">
+              <div class="stage-top">
+                <strong>Executive Contact &amp; Documents</strong>
+                <span>Ready to Lead &amp; Build</span>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 150px 1fr; gap:26px; align-items:center; background:#fff; border:1px solid var(--line); padding:24px; flex:1;">
+                <img src="assets/profile_photo.png" alt="허곤 프로필" style="width:100%; aspect-ratio:312/400; object-fit:cover; border:1px solid #cfcfd4;" />
+                <div>
+                  <div style="font-size:12px; color:var(--ink-muted); margin-bottom:4px;">D2C Business &amp; Enterprise AX Leader</div>
+                  <div style="font-size:26px; font-weight:800; margin-bottom:12px;">허곤 (Heo Gon)</div>
+                  <div style="font-size:14px; color:var(--ink-sub); line-height:1.85;">
+                    <div><strong style="color:var(--ink);">Phone.</strong> 010-7979-8007</div>
+                    <div><strong style="color:var(--ink);">Email.</strong> hgwsj87@gmail.com</div>
+                    <div><strong style="color:var(--ink);">Area.</strong> 경기 오산시 (서울·수도권 전지역)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kpi-strip cols-2">
+                <button class="v-btn solid" style="padding:14px; justify-content:center; display:flex; font-size:13px;" onclick="location.href='resume.html'">상세 이력서 · 경력기술서 열기</button>
+                <button class="v-btn" style="padding:14px; border:1px solid var(--ink); color:var(--ink); justify-content:center; display:flex; font-size:13px;" onclick="window.print()">본 제안서 가로형 PDF 저장</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 목차 패널 -->
+  <div class="index-panel" id="indexPanel"></div>
+
+  <!-- 하단 미니멀 컨트롤 바 -->
+  <nav class="viewer-bar">
+    <div class="v-group">
+      <strong style="color:var(--ink); margin-right:6px;">허곤 포트폴리오 제안서</strong>
+      <span class="v-sep"></span>
+      <button class="v-btn" onclick="toggleIndex()">목차</button>
+    </div>
+
+    <div class="v-group">
+      <button class="v-btn" onclick="prevSlide()">← 이전</button>
+      <span class="v-page" id="pageIndicator">01 / 14</span>
+      <button class="v-btn" onclick="nextSlide()">다음 →</button>
+    </div>
+
+    <div class="v-group">
+      <button class="v-btn" onclick="toggleFullscreen()">전체화면</button>
+      <button class="v-btn" onclick="window.print()">PDF 저장</button>
+      <span class="v-sep"></span>
+      <a href="resume.html" class="v-btn solid">상세 이력서</a>
+    </div>
+  </nav>
+
+  <!-- 원본 확대 모달 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <div class="lightbox-bar">
+        <span id="lightboxCap"></span>
+        <button class="lightbox-close" onclick="closeLightbox()">닫기 (ESC)</button>
+      </div>
+      <img id="lightboxImg" src="" alt="원본 이미지" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast">복사되었습니다.</div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let current = 0;
+    let wheelLock = false;
+
+    const indicator = document.getElementById('pageIndicator');
+    const indexPanel = document.getElementById('indexPanel');
+
+    slides.forEach((sl, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'idx-btn' + (idx === 0 ? ' current' : '');
+      const num = String(idx + 1).padStart(2, '0');
+      btn.innerHTML = `<span>${num}</span>${sl.dataset.title || ''}`;
+      btn.onclick = () => {
+        goToSlide(idx);
+        indexPanel.classList.remove('open');
+      };
+      indexPanel.appendChild(btn);
+    });
+
+    function renderSlide() {
+      slides.forEach((sl, i) => {
+        sl.classList.toggle('active', i === current);
+      });
+      const num = String(current + 1).padStart(2, '0');
+      const tot = String(total).padStart(2, '0');
+      indicator.textContent = `${num} / ${tot}`;
+
+      Array.from(indexPanel.children).forEach((btn, i) => {
+        btn.classList.toggle('current', i === current);
+      });
+
+      history.replaceState(null, '', `#page-${current + 1}`);
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= total || idx === current) return;
+      current = idx;
+      renderSlide();
+    }
+
+    function nextSlide() {
+      if (current < total - 1) goToSlide(current + 1);
+    }
+
+    function prevSlide() {
+      if (current > 0) goToSlide(current - 1);
+    }
+
+    function toggleIndex() {
+      indexPanel.classList.toggle('open');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+        document.body.classList.add('is-fullscreen');
+      } else {
+        document.exitFullscreen();
+        document.body.classList.remove('is-fullscreen');
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        document.body.classList.remove('is-fullscreen');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('lightbox').classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(total - 1);
+      } else if (e.key === 'Escape') {
+        indexPanel.classList.remove('open');
+      }
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (window.innerWidth <= 960) return;
+      if (document.getElementById('lightbox').classList.contains('open')) return;
+      if (Math.abs(e.deltaY) < 22) return;
+      if (wheelLock) return;
+
+      wheelLock = true;
+      if (e.deltaY > 0) nextSlide();
+      else prevSlide();
+
+      setTimeout(() => { wheelLock = false; }, 450);
+    }, { passive: true });
+
+    let touchStartX = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    const match = location.hash.match(/#page-(\d+)/);
+    if (match) {
+      const p = parseInt(match[1], 10) - 1;
+      if (p >= 0 && p < total) current = p;
+      renderSlide();
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCap').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 1800);
+      });
+    }
+  </script>
+</body>
+</html>
