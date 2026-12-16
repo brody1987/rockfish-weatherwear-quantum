@@ -1,1177 +1,1191 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rockfish Weatherwear — AI 공식스토어 · 콘텐츠 스튜디오 · 비즈니스 시스템 (허곤)</title>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROCKFISH WEATHERWEAR — 26FW The Last Loop &amp; AI Operations Proposal</title>
+  <meta name="description" content="락피쉬웨더웨어 26FW 캠페인 제안 The Last Loop 및 공식스토어·콘텐츠 스튜디오·커머스 운영 시스템 통합 실증 플랫폼">
+  <link rel="stylesheet" href="css/editorial.css">
+  <script>
+    (function () {
+      var h = window.location.hash || "#/store";
+      var r = document.documentElement;
+      if (h.indexOf("#/studio") === 0) {
+        r.setAttribute("data-init-part", "studio");
+        var st = (h.split("/")[2] || "film").split("?")[0];
+        r.setAttribute("data-init-studio-tab", ({ film: 1, editorial: 1, "pdp-lab": 1, global: 1, sampling: 1 }[st]) ? st : "film");
+      } else if (h.indexOf("#/ops") === 0) {
+        r.setAttribute("data-init-part", "ops");
+        var ot = (h.split("/")[2] || "audit").split("?")[0];
+        r.setAttribute("data-init-ops-tab", ({ audit: 1, demand: 1, crm: 1, store: 1, "erp-pnl": 1 }[ot]) ? ot : "audit");
+      } else {
+        r.setAttribute("data-init-part", "store");
+        if (h.indexOf("#/store/pdp/") === 0) {
+          r.setAttribute("data-init-pdp", "1");
+        } else if (h.indexOf("#/store/cat/") === 0 || h.indexOf("#/store/search/") === 0) {
+          r.setAttribute("data-init-hide-hero", "1");
+        }
       }
-    }
+    })();
   </script>
 </head>
 <body>
-
-  <!-- =====================================================================
-       TOP MASTER SHOWCASE SWITCHER (3대 핵심 역량 실증 네비게이션)
-  ====================================================================== -->
-  <div class="exec-switcher-bar">
-    <div class="exec-bar-inner">
-      <div class="exec-identity">
-        <strong>ROCKFISH WEATHERWEAR × AI NEXT SEASON</strong>
-        <span>기획 · 디자인 · 콘텐츠 · 풀스택 시스템 직접 구축: 허곤</span>
+  <!-- ========================================================================
+       PORTFOLIO TOP SWITCHER (>=44px touch height + 90s 9-Step Walkthrough)
+       ======================================================================== -->
+  <nav class="part-switcher" id="top-part-switcher" aria-label="포트폴리오 파트 전환">
+    <div class="part-switcher__inner">
+      <div class="part-switcher__tabs" role="tablist" aria-label="3-Part 목차">
+        <button type="button" class="part-tab" role="tab" id="ptab-store" aria-selected="true" data-goto="#/store">01 OFFICIAL STORE</button>
+        <button type="button" class="part-tab" role="tab" id="ptab-studio" aria-selected="false" data-goto="#/studio/film">02 CONTENT STUDIO</button>
+        <button type="button" class="part-tab" role="tab" id="ptab-ops" aria-selected="false" data-goto="#/ops/audit">03 OPERATIONS</button>
       </div>
-
-      <nav class="exec-part-tabs" aria-label="핵심 실증 영역 전환">
-        <button class="part-tab-btn active" id="tabBtn-store" onclick="switchShowcasePart('store')">
-          <span class="pt-num">PART 01</span>
-          <span>AI 공식스토어 리디자인</span>
-        </button>
-        <button class="part-tab-btn" id="tabBtn-studio" onclick="switchShowcasePart('studio')">
-          <span class="pt-num">PART 02</span>
-          <span>AI 브랜드 필름 · 콘텐츠 스튜디오</span>
-        </button>
-        <button class="part-tab-btn" id="tabBtn-ops" onclick="switchShowcasePart('ops')">
-          <span class="pt-num">PART 03</span>
-          <span>AI 마케팅 · MD · 매장 업무 시스템</span>
-        </button>
-      </nav>
-
-      <div class="exec-doc-links">
-        <a href="portfolio.html" class="exec-link-pill">제안서형 포트폴리오 ↗</a>
-        <a href="resume.html" class="exec-link-pill">상세 이력서 ↗</a>
+      <div class="part-switcher__right">
+        <div class="part-switcher__meta">ROCKFISH WEATHERWEAR · 26FW · 허곤</div>
+        <button type="button" class="walkthrough-toggle-btn" id="btn-toggle-walkthrough" aria-expanded="false" aria-controls="walkthrough-bar">90초 시연 (9단계)</button>
       </div>
     </div>
-  </div>
+  </nav>
 
-
-  <!-- =====================================================================
-       [PART 01] AI OFFICIAL STORE REDESIGN (실제 공식 플래그십 스토어 라이브)
-  ====================================================================== -->
-  <main class="showcase-view active" id="view-store">
-
-    <!-- 담당자 안내 바 -->
-    <div class="part-intent-strip">
-      <div class="part-intent-inner">
-        <div>
-          <span class="intent-badge">PART 01 · OFFICIAL STORE LIVE</span>
-          기존 공식몰의 로고 가림 팝업과 깨진 링크를 제거하고, <strong>풀스크린 시네마 배너 · 실시간 기상 연동 진열 · UK 핏 매칭 · 성수 매장 당일배송</strong>까지 구현한 차세대 공식몰입니다.
+  <!-- ========================================================================
+       DETERMINISTIC 90-SECOND 9-STEP EXECUTIVE WALKTHROUGH BAR (§17 & R17)
+       ======================================================================== -->
+  <section id="walkthrough-bar" class="walkthrough-bar" aria-label="90초 9단계 시연 동선">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div id="walkthrough-active-caption" style="font-size:13px;font-weight:500;">
+          <strong>90초 임원 시연 모드:</strong> 단계 버튼을 누르면 각 장면의 지정된 초기 상태와 화면으로 즉시 이동합니다.
         </div>
-        <div style="font-size:12px; font-weight:600;">
-          우측 아래 날씨 버튼을 눌러 <strong>비 · 첫눈 · 맑은 날</strong>에 따라 공식몰 전체가 어떻게 변하는지 직접 경험해 보세요.
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-wt-prev">◀ 이전 장면</button>
+          <button type="button" class="btn btn--sm" id="btn-wt-next">다음 장면 ▶</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-wt-reset">초기상태 리셋 (1단계)</button>
         </div>
       </div>
+      <div class="walkthrough-grid" id="walkthrough-steps-mount"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PART 01 — OFFICIAL STORE (Pure British Weatherwear Consumer UX)
+       ======================================================================== -->
+  <main id="view-store" class="part-view is-active" aria-labelledby="ptab-store">
+    <!-- Single Unclipped Promo Bar (Zero first-visit popups per §7.2) -->
+    <div class="store-notice-bar">
+      26FW · THE LAST LOOP — 성수·한남 플래그십 시즌 큐레이션 및 부티크 재고 안내
     </div>
 
-    <!-- 공식몰 헤더 -->
-    <header class="rf-store-header">
-      <div class="rf-store-header-inner">
-        <nav class="store-gnb">
-          <button class="active" onclick="filterStoreCategory('all', this)">ALL BEST</button>
-          <button onclick="filterStoreCategory('rain', this)">WEATHERWEAR</button>
-          <button onclick="filterStoreCategory('winter', this)">WINTER WOOL</button>
-          <button onclick="filterStoreCategory('node', this)">ROCKFISH NODE</button>
-          <button onclick="filterStoreCategory('outer', this)">MONTGOMERY</button>
-          <button onclick="document.getElementById('storeEditorialSec').scrollIntoView({behavior:'smooth'})">EDITORIAL</button>
+    <!-- Consumer Store GNB -->
+    <header class="store-gnb">
+      <div class="store-gnb__inner">
+        <nav class="store-nav-left" aria-label="스토어 주요 메뉴">
+          <button type="button" class="gnb-link is-current" data-store-nav="home">HOME</button>
+          <button type="button" class="gnb-link" data-store-nav="All">ALL</button>
+          <button type="button" class="gnb-link" data-store-nav="Shoes">SHOES</button>
+          <button type="button" class="gnb-link" data-store-nav="Accessories">ACCESSORIES</button>
+          <button type="button" class="gnb-link" data-store-weather-nav="true" data-goto="#/store/weather">WEATHER EDIT</button>
+          <button type="button" class="gnb-link" data-open-drawer="stores">STORES</button>
         </nav>
 
-        <div class="store-wordmark" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-          <div class="wm-main">Rockfish Weatherwear</div>
-          <span class="wm-sub">CORNWALL &amp; ISLES OF SCILLY · EST. 2004</span>
-        </div>
+        <button type="button" class="store-logo-btn" data-store-nav="home" aria-label="Rockfish Weatherwear 홈으로 이동">
+          <img src="assets/official/official_rockfish_logo.svg" alt="ROCKFISH WEATHERWEAR" class="store-logo-img" width="156" height="40">
+        </button>
 
-        <div class="store-utils">
-          <div class="weather-live-switcher" title="실시간 기상 모드 시뮬레이션">
-            <button class="w-mode-chip active" data-wmode="rain" onclick="setStoreWeatherMode('rain')">성수 우천 21°C</button>
-            <button class="w-mode-chip" data-wmode="snow" onclick="setStoreWeatherMode('snow')">첫눈·한파 -3°C</button>
-            <button class="w-mode-chip" data-wmode="clear" onclick="setStoreWeatherMode('clear')">맑은 오후 18°C</button>
-            <button class="w-mode-chip" data-wmode="mist" onclick="setStoreWeatherMode('mist')">콘월 안개비 14°C</button>
+        <div class="store-nav-right">
+          <button type="button" class="gnb-link" data-open-drawer="fit">FIT GUIDE</button>
+          <button type="button" class="gnb-link" id="btn-toggle-search" aria-expanded="false" aria-controls="store-search-drawer">SEARCH</button>
+          <button type="button" class="gnb-link num" data-open-drawer="bag" id="gnb-bag-btn">BAG (0)</button>
+        </div>
+      </div>
+
+      <div id="store-search-drawer" class="search-bar-drawer">
+        <div class="container">
+          <div class="search-form-row">
+            <label for="store-search-input" class="sr-only">상품명 또는 카테고리 검색</label>
+            <input type="search" id="store-search-input" class="input-field" placeholder="상품명 검색 (예: Curly Fur, Bella, Rainboots, Beanie)…">
+            <button type="button" class="btn btn--sm" id="btn-clear-search">초기화</button>
           </div>
-          <button class="store-util-btn" onclick="openFitFinderModal()">AI 사이즈 진단</button>
-          <button class="store-util-btn bag-btn" onclick="toggleCareWidget(true)">Shopping Bag (<span id="storeBagCount">0</span>)</button>
         </div>
       </div>
     </header>
 
-    <!-- 100vw 풀스크린 메인 시네마 히어로 배너 -->
-    <section class="store-hero-cinema">
-      <video id="storeHeroVideo" src="assets/media/v2/rockfish_master_2027.mp4" poster="assets/media/v2/kf_02_muse_portrait.jpg" autoplay muted loop playsinline></video>
-      <canvas id="storeWeatherCanvas" class="hero-weather-canvas"></canvas>
-      <div class="hero-vignette"></div>
-
-      <div class="hero-editorial-overlay">
-        <div class="hero-top-meta">
-          <span class="hero-chapter-pill" id="heroChapterTag">2027 WEATHER ARCHIVE · SEOUL SEONGSU · RAIN 14MM/H</span>
-          <div style="display:flex; gap:8px;">
-            <button class="hero-sound-btn" id="btnHeroAudio" onclick="toggleCinemaAudio()">사운드 켜기 (Felt Piano &amp; Rain)</button>
-            <button class="hero-sound-btn" onclick="switchShowcasePart('studio')">이 영상의 AI 제작 과정 보기 →</button>
-          </div>
-        </div>
-
-        <div class="hero-bottom-row">
-          <div class="hero-copy-block">
-            <h1 class="h-en" id="heroHeadlineEn">Born in Cornwall,<br />Worn in Every Weather.</h1>
-            <div class="h-kr" id="heroHeadlineKr">콘월의 빗소리에서 시작되어, 성수의 계절이 되다.</div>
-            <p class="h-poetic" id="heroPoeticDesc">
-              천연고무 위로 튀어 오르는 아침 빗방울부터 창가 너머 내려앉는 첫눈의 온기까지. 오늘 당신의 하늘에 가장 어울리는 브리티시 웨더웨어를 큐레이션합니다.
-            </p>
-            <div class="hero-cta-group">
-              <button class="btn-hero-white" onclick="document.getElementById('storeGoldenZone').scrollIntoView({behavior:'smooth'})">오늘 날씨 맞춤 컬렉션 쇼핑하기</button>
-              <button class="btn-hero-ghost" onclick="openPassportModal()">성수 플래그십 QR 웨더패스 발급</button>
-            </div>
-          </div>
-
-          <!-- 우측 하단 배너 릴 스위처 -->
-          <div class="hero-reel-tabs">
-            <button class="reel-tab active" onclick="changeHeroReel('assets/media/v2/rockfish_master_2027.mp4', 'assets/media/v2/kf_02_muse_portrait.jpg', this)">
-              <span>01. 2027 Master Film (6-Shot Edit)</span>
-              <span>24s</span>
-            </button>
-            <button class="reel-tab" onclick="changeHeroReel('assets/media/v2/v2_shot1_splash.mp4', 'assets/media/v2/kf_01_macro_splash.jpg', this)">
-              <span>02. Cornwall Raindrop Macro</span>
-              <span>05s</span>
-            </button>
-            <button class="reel-tab" onclick="changeHeroReel('assets/media/v2/v2_shot4_winter.mp4', 'assets/media/v2/kf_04_winter_cozy.jpg', this)">
-              <span>03. Tangled in Winter Snow</span>
-              <span>05s</span>
-            </button>
-            <button class="reel-tab" onclick="changeHeroReel('assets/media/v2/v2_shot5_node.mp4', 'assets/media/v2/kf_05_node_urban.jpg', this)">
-              <span>04. Rockfish Node Urban Tech</span>
-              <span>05s</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 무간섭 온사이트 웨더 CRM 리본 (기존 로고 가림 팝업 2개 대체) -->
-    <div class="store-crm-ribbon">
-      <div class="store-crm-inner">
-        <span id="storeCrmRibbonText"><strong>[실시간 성수 강수 감지 혜택]</strong> 오리지널 브리티시 레인부츠 구매 시 리브드 웨더 니트삭스 번들 15% 즉시 할인 · 명동/홍대 투숙 호텔 당일 직배송 지원</span>
-        <span style="text-decoration:underline; cursor:pointer; font-weight:700;" onclick="openFitFinderModal()">내 발 치수로 UK 정사이즈 3초 확인하기 →</span>
+    <div class="category-bar" aria-label="카테고리 세부 탐색">
+      <div class="category-bar__inner" id="store-cat-pills">
+        <button type="button" class="cat-pill" aria-pressed="true" data-cat="home">26FW Edit</button>
+        <button type="button" class="cat-pill" aria-pressed="false" data-cat="All">All (9)</button>
+        <button type="button" class="cat-pill" aria-pressed="false" data-cat="Shoes">Shoes (7)</button>
+        <button type="button" class="cat-pill" aria-pressed="false" data-cat="Rain Boots">Rain Boots (1)</button>
+        <button type="button" class="cat-pill" aria-pressed="false" data-cat="Winter Boots">Winter Boots (2)</button>
+        <button type="button" class="cat-pill" aria-pressed="false" data-cat="Mary Janes">Mary Janes (2)</button>
+        <button type="button" class="cat-pill" aria-pressed="false" data-cat="Sneakers & Clogs">Sneakers &amp; Clogs (2)</button>
+        <button type="button" class="cat-pill" aria-pressed="false" data-cat="Accessories">Accessories (2)</button>
       </div>
     </div>
 
-    <!-- 실시간 기상 연동 골든존 상품 큐레이션 -->
-    <section class="store-section" id="storeGoldenZone">
-      <div class="container-wide">
-        <div class="store-sec-head">
+    <!-- Store Home / Collection Subview -->
+    <div id="store-home-subview">
+      <!-- 7:5 Asymmetric Diptych Hero (Unclipped controls outside .hero-media per R01 & R16) -->
+      <section class="hero-diptych" id="store-hero-sec" aria-label="26FW 메인 캠페인 The Last Loop">
+        <div class="hero-media-col">
+          <div class="hero-media">
+            <video id="hero-video-desktop" class="hero-video hero-video--desktop" muted loop playsinline preload="none" data-src="assets/video/the-last-loop-web.mp4" data-poster="assets/video/the-last-loop-poster.webp"></video>
+            <video id="hero-video-mobile" class="hero-video hero-video--mobile" muted loop playsinline preload="none" data-src="assets/video/the-last-loop-mobile.mp4" data-poster="assets/video/the-last-loop-mobile-poster.webp"></video>
+            <img id="hero-fallback-img" alt="CURLY FUR BOOTS MIDDLE 캠페인 스틸 (AI 연출 이미지)" style="display:none;width:100%;height:100%;object-fit:cover;">
+            <div id="hero-double-fallback" class="hero-double-fallback" aria-live="polite">
+              <svg width="132" height="34" viewBox="0 0 264 68" role="img" aria-label="ROCKFISH WEATHERWEAR">
+                <rect x="1" y="1" width="262" height="66" fill="#f6f3ed" stroke="#1b2535" stroke-width="2"/>
+                <text x="132" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1b2535" letter-spacing="3">ROCKFISH</text>
+                <text x="132" y="50" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#595853" letter-spacing="4">WEATHERWEAR</text>
+              </svg>
+              <img src="assets/official/sku_curly_fur_boot.jpg" alt="CURLY FUR BOOTS MIDDLE 정품 스튜디오 컷" style="max-height:190px;width:auto;object-fit:contain;border:1px solid var(--line);" onerror="this.style.display='none'">
+              <div>
+                <strong style="display:block;font-size:15px;">26FW The Last Loop · CURLY FUR BOOTS MIDDLE</strong>
+                <span style="font-size:12px;color:var(--muted);">미디어 로드 제한 환경 — 정품 스튜디오 아카이브로 안내합니다.</span>
+              </div>
+              <button type="button" class="btn btn--sm" data-open-pdp="C">CURLY FUR BOOTS 상세 보기 →</button>
+            </div>
+          </div>
+          <div class="hero-media__controls">
+            <span class="hero-caption-tag">26FW CAMPAIGN FILM · AI 연출 캠페인 이미지·영상</span>
+            <button type="button" class="hero-ctrl-btn" id="btn-hero-director">24초 캠페인 필름 · 사운드 감상</button>
+          </div>
+        </div>
+
+        <div class="hero-collage">
           <div>
-            <div class="eyebrow-tag" id="gzEyebrow">LIVE WEATHER-DRIVEN CURATION · SEOUL 21°C RAIN</div>
-            <h2 class="sec-title-lg" id="gzMainTitle">오늘의 기상 맞춤 골든존 베스트</h2>
-          </div>
-          <div style="font-size:13px; color:var(--ink-muted); text-align:right;">
-            실시간 기온·강수량·사이즈별 재고율·반품 차감 순공헌이익을 결합하여<br />
-            가장 구매 전환 확률이 높은 순서로 스토어 진열이 자동 재편됩니다.
-          </div>
-        </div>
-
-        <div class="store-filter-bar">
-          <div class="cat-pills" id="storeCatPills">
-            <button class="cat-pill active" onclick="filterStoreCategory('all', this)">전체 큐레이션 (8)</button>
-            <button class="cat-pill" onclick="filterStoreCategory('rain', this)">레인부츠 · 우천 기어</button>
-            <button class="cat-pill" onclick="filterStoreCategory('maryjane', this)">벨라 메리제인 · 플랫</button>
-            <button class="cat-pill" onclick="filterStoreCategory('winter', this)">윈터 시어링 · 니트</button>
-            <button class="cat-pill" onclick="filterStoreCategory('node', this)">Node 스니커즈 · 아우터</button>
+            <span class="eyebrow">26FW / CHAPTER 06 · WINTER ARCHIVE</span>
+            <h1 class="serif-display">The Last Loop</h1>
+            <div class="hero-copy-block">
+              <p class="ko-poetic">끈은 다 맸는데, 고양이가 잠들었다.</p>
+              <p class="en-poetic">All dressed to go. One more minute.</p>
+              <button type="button" class="btn" data-open-pdp="C">Discover the edit →</button>
+            </div>
           </div>
 
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="ai-xray-toggle" id="btnOosGuardTest" onclick="toggleStoreOosTest()">품절 자동 강등 테스트: OFF</button>
-            <button class="ai-xray-toggle" id="btnStoreXray" onclick="toggleStoreXray()">담당자용 AI 수익성·재고 X-Ray 보기</button>
+          <div class="hero-inserts" aria-label="캠페인 디테일 인서트">
+            <figure class="hero-insert-frame" style="margin:0;">
+              <img src="assets/studio/keyframes/K02.webp" alt="스트라이프 브러시드 머플러 우븐 라벨과 뜨개실 고리 (AI 연출 이미지)" width="412" height="232" loading="lazy">
+            </figure>
+            <figure class="hero-insert-cutout" style="margin:0;">
+              <img src="assets/studio/C_cutout_rgba.png" alt="CURLY FUR BOOTS MIDDLE Beige 정품 누끼" width="240" height="288" loading="lazy">
+            </figure>
           </div>
         </div>
+      </section>
 
-        <!-- 럭셔리 상품 그리드 -->
-        <div class="luxury-product-grid" id="storeProductGrid"></div>
-      </div>
-    </section>
-
-    <!-- 50:50 풀블리드 에디토리얼 디프틱 01 (Cornwall Heritage) -->
-    <section class="editorial-diptych" id="storeEditorialSec">
-      <div class="diptych-media">
-        <img src="assets/media/v2/ed_diptych_heritage.jpg" alt="Cornwall Weather Archive Still Life" />
-      </div>
-      <div class="diptych-story">
-        <div>
-          <div class="eyebrow-tag">ARCHIVE STORY 01 · CORNWALL &amp; ISLES OF SCILLY</div>
-          <h3>A Barometer on the<br />English Oak Table.</h3>
-          <p>
-            하루에도 네 번의 계절이 스쳐 지나가는 영국 남서부 콘월 해안. 2004년 그곳에서 탄생한 락피쉬웨더웨어는 비와 안개, 바닷바람을 피해야 할 불편이 아닌 가장 낭만적인 스타일의 배경으로 바꾸어 왔습니다.
-          </p>
-          <p style="margin-top:14px;">
-            28개 공정을 거친 천연고무 배합의 오리지널 레인부츠부터 다이아몬드 퀼팅 벨벳 메리제인, 브러시드 모헤어 니트 글러브까지 — 날씨의 온도를 기록하는 클래식 아카이브를 만나보세요.
-          </p>
-        </div>
-        <div style="display:flex; gap:10px; margin-top:28px; flex-wrap:wrap;">
-          <button class="btn-ink" onclick="openPdpModal('rainboot')">오리지널 레인부츠 상세 보기</button>
-          <button class="btn-line" onclick="openPdpModal('maryjane')">벨라 퀼티드 메리제인 상세 보기</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 50:50 풀블리드 에디토리얼 디프틱 02 (Winter Conservatory) -->
-    <section class="editorial-diptych">
-      <div class="diptych-story" style="background:var(--bg-ivory);">
-        <div>
-          <div class="eyebrow-tag">ARCHIVE STORY 02 · CHAPTER WINTER</div>
-          <h3>Tangled in Wool,<br />Warmth at Your Feet.</h3>
-          <p>
-            창밖으로 첫눈이 소리 없이 내리는 겨울 오후, 손뜨개 크로셰 블랭킷과 고밀도 시어링 퍼 부츠가 발끝을 포근하게 감쌉니다. 단순한 방한화를 넘어 실내외의 감성을 잇는 락피쉬의 윈터 컬렉션입니다.
-          </p>
-        </div>
-        <div style="display:flex; gap:10px; margin-top:28px; flex-wrap:wrap;">
-          <button class="btn-ink" onclick="setStoreWeatherMode('snow'); document.getElementById('storeGoldenZone').scrollIntoView({behavior:'smooth'});">첫눈·한파 큐레이션으로 스토어 전환</button>
-          <button class="btn-line" onclick="openPdpModal('furmule')">클라우디 시어링 부츠 보기</button>
-        </div>
-      </div>
-      <div class="diptych-media">
-        <img src="assets/media/v2/kf_04_winter_cozy.jpg" alt="Winter Conservatory Lookbook" />
-      </div>
-    </section>
-
-    <!-- 3대 브랜드 하우스 통합 아키텍처 (Weatherwear / Node / Montgomery) -->
-    <section class="store-section">
-      <div class="container-wide">
-        <div class="store-sec-head">
+      <!-- Weather Edit Section (§7.3) -->
+      <section class="editorial-section container" id="weather-edit-sec" aria-labelledby="heading-weather-edit">
+        <div class="section-head">
           <div>
-            <div class="eyebrow-tag">AU BRANDS MULTI-LABEL ARCHITECTURE</div>
-            <h2 class="sec-title-lg">사계절 기상을 완성하는 3대 브랜드 하우스</h2>
+            <span class="eyebrow">THE WEATHER EDIT · SEASONAL CURATION</span>
+            <h2 class="serif-section" id="heading-weather-edit">Curated for the Forecast</h2>
           </div>
-          <div style="font-size:13px; color:var(--ink-muted);">
-            계절 편중 없이 연중 객단가(AOV)와 고객 생애가치(LTV)를 극대화하는 포트폴리오 구조
+          <div>
+            <span class="ev-badge ev-badge--simulation" id="weather-sim-badge">서울 예시 기상 · SIMULATION</span>
           </div>
         </div>
 
-        <div class="brand-trio-grid">
-          <article class="brand-house-card">
-            <img src="assets/media/v2/kf_01_macro_splash.jpg" alt="Rockfish Weatherwear" />
-            <div class="brand-house-body">
-              <div class="eyebrow-tag">CORE HERITAGE · RAIN &amp; CLASSIC</div>
-              <h3 style="font-size:20px; font-weight:800;">Rockfish Weatherwear</h3>
-              <p style="font-size:13px; color:var(--ink-body);">오리지널 레인부츠, 벨라 메리제인, 클라우디 시어링 부츠 및 브리티시 니트 액세서리를 아우르는 메인 하우스.</p>
+        <div class="weather-bar">
+          <div class="weather-modes" role="group" aria-label="날씨 모드 선택">
+            <button type="button" class="weather-btn" aria-pressed="true" data-weather="Cold">Cold Day</button>
+            <button type="button" class="weather-btn" aria-pressed="false" data-weather="Rain">Rain</button>
+            <button type="button" class="weather-btn" aria-pressed="false" data-weather="Cool">Cool</button>
+            <button type="button" class="weather-btn" aria-pressed="false" data-weather="Mild">Mild</button>
+            <button type="button" class="weather-btn" aria-pressed="false" data-weather="All">All</button>
+          </div>
+          <div style="font-size:13px;color:var(--muted);" id="weather-cond-readout">서울 체감 −2.0℃ · 강수확률 10% (SIMULATION)</div>
+        </div>
+
+        <blockquote class="weather-quote">
+          <p class="weather-quote__en" id="weather-quote-en">A little warmth for the way out.</p>
+          <p class="weather-quote__ko" id="weather-quote-ko">따뜻한 발끝으로 시작하는 겨울의 외출.</p>
+        </blockquote>
+
+        <div id="store-filter-banner" style="display:none;margin-bottom:24px;padding:12px 16px;background:var(--studio-white);border:1px solid var(--line);justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span id="store-filter-text" style="font-size:14px;font-weight:500;">전체 컬렉션</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-reset-cat">필터·검색 해제 (홈 9종 복귀)</button>
+        </div>
+
+        <div class="product-grid" id="store-product-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- Magazine Story Spread -->
+      <section class="editorial-section container" id="store-editorial-spread">
+        <div class="editorial-story-spread">
+          <div>
+            <span class="eyebrow">CHAPTER NOTE · BRITISH WINTER STILLNESS</span>
+            <h2 class="ko-title">현관 벤치에서 멈춘 단 1분의 온기</h2>
+            <p class="lead-copy">
+              외출 준비를 모두 마치고 사틴 리본의 마지막 고리를 묶은 순간, 뜨개실 위에서 잠든 고양이 때문에 서두르던 걸음을 멈춥니다. 컬리 퍼의 포근한 볼륨과 브러시드 스트라이프 니트의 결을 정품 디테일 그대로 담았습니다.
+            </p>
+            <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="btn" data-open-pdp="C">컬리 퍼 부츠 상세 보기</button>
+              <button type="button" class="btn btn--ghost" data-goto="#/studio/film">24초 캠페인 필름 보기</button>
             </div>
+          </div>
+          <div class="story-frames-pair">
+            <figure style="margin:0;border:1px solid var(--line);background:var(--studio-white);">
+              <img src="assets/studio/keyframes/K03.webp" alt="CURLY FUR BOOTS MIDDLE 측면 클로즈업 (AI 연출 이미지)" loading="lazy">
+              <figcaption style="padding:10px 12px;font-size:12px;color:var(--muted);">Shot 03 · 사틴 리본과 베이지 플랫폼 비례 (AI 연출 이미지)</figcaption>
+            </figure>
+            <figure style="margin:0;border:1px solid var(--line);background:var(--studio-white);">
+              <img src="assets/studio/keyframes/K05.webp" alt="잠든 흰 고양이와 브러시드 니트 머플러 (AI 연출 이미지)" loading="lazy">
+              <figcaption style="padding:10px 12px;font-size:12px;color:var(--muted);">Shot 05 · 브러시드 머플러 &amp; 미튼 세트 (AI 연출 이미지)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flagship Stockist & Hotel Same-Day Delivery Proposal (§7.7) -->
+      <section class="editorial-section editorial-section--bordered container" id="store-flagship-sec">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FLAGSHIP BOUTIQUES &amp; CONCIERGE SERVICE</span>
+            <h2 class="ko-title">성수 · 한남 플래그십 및 호텔 당일배송 제안</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="ev-badge ev-badge--observed">매장 주소·영업시간 · OBSERVED</span>
+            <span class="ev-badge ev-badge--simulation">모의 재고·호텔배송 제안 · SIMULATION</span>
+          </div>
+        </div>
+
+        <div class="flagship-grid">
+          <article class="flagship-card">
+            <span class="eyebrow">SEONGSU FLAGSHIP STORE</span>
+            <h3 style="margin:0 0 8px;font-size:20px;font-weight:500;">성수 플래그십 스토어</h3>
+            <p style="margin:0 0 6px;font-size:14px;color:var(--muted);">주소: 서울 성동구 연무장길 40 · 영업시간: 10:30–22:00</p>
+            <p style="margin:0 0 18px;font-size:13px;color:var(--muted);">공식 매장 안내 기준 주소·영업시간(OBSERVED) 및 옵션별 모의 판매가능재고(SIMULATION) 안내</p>
+            <button type="button" class="btn btn--ghost btn--sm" data-open-drawer="stores">성수·한남 모의 재고 조회</button>
           </article>
 
-          <article class="brand-house-card">
-            <img src="assets/media/v2/kf_05_node_urban.jpg" alt="Rockfish Node" />
-            <div class="brand-house-body">
-              <div class="eyebrow-tag">URBAN TECH &amp; GORPCORE</div>
-              <h3 style="font-size:20px; font-weight:800;">Rockfish Node</h3>
-              <p style="font-size:13px; color:var(--ink-body);">Vimeo 차단 오류 없이 자체 스트리밍으로 쾌적하게 연결되는 테크니컬 발레 스니커즈 &amp; 어반 쉘 컬렉션.</p>
-            </div>
+          <article class="flagship-card">
+            <span class="eyebrow">HANNAM FLAGSHIP STORE &amp; HOTEL CONCIERGE</span>
+            <h3 style="margin:0 0 8px;font-size:20px;font-weight:500;">한남 플래그십 스토어 &amp; 호텔 당일배송 (신규 제안)</h3>
+            <p style="margin:0 0 6px;font-size:14px;color:var(--muted);">주소: 서울 용산구 이태원로54길 58-26 · 영업시간: 11:30–20:00</p>
+            <p style="margin:0 0 18px;font-size:13px;color:var(--muted);">성수점 결품 시 한남점 여유 재고(ATP)를 확인해 도심 호텔 프런트로 당일 인계하는 신규 제안 시뮬레이션입니다.</p>
+            <button type="button" class="btn btn--sm" data-open-drawer="hotel">4개국어 호텔 당일배송 가능성 조회</button>
           </article>
+        </div>
+      </section>
+    </div>
 
-          <article class="brand-house-card">
-            <img src="assets/media/prod_montgomery_coat.jpg" alt="Montgomery Original" />
-            <div class="brand-house-body">
-              <div class="eyebrow-tag">BRITISH DUFFLE HOUSE · SINCE 1896</div>
-              <h3 style="font-size:20px; font-weight:800;">Montgomery Original</h3>
-              <p style="font-size:13px; color:var(--ink-body);">영국 해군 헤리티지의 정통 혼토글 더플코트 라인업. 겨울 시즌 30만 원대 이상 하이엔드 객단가를 견인.</p>
-            </div>
-          </article>
+    <!-- Store Product Detail Page (PDP 7:5 Layout per §7.5) -->
+    <section id="store-pdp-subview" class="pdp-view container" style="display:none;" aria-label="상품 상세 페이지">
+      <div class="pdp-breadcrumb">
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-pdp-back">← 스토어 목록으로 돌아가기</button>
+        <div class="pdp-sku-switcher" aria-label="완성형 대표 상세페이지 바로가기">
+          <button type="button" class="btn btn--ghost btn--sm" data-open-pdp="C">대표 PDP 01 · Curly Fur (C)</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-open-pdp="Q">대표 PDP 02 · Bella Quilted (Q)</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-open-pdp="R">대표 PDP 03 · Trail Rainboots (R)</button>
         </div>
       </div>
+
+      <div class="pdp-grid" id="pdp-content-mount"></div>
     </section>
   </main>
 
-
-  <!-- =====================================================================
-       [PART 02] AI BRAND FILM & CREATIVE PRODUCTION STUDIO
-  ====================================================================== -->
-  <section class="showcase-view" id="view-studio">
-
-    <div class="studio-hero-banner">
-      <div class="container">
-        <div class="eyebrow-tag" style="color:#a3a098;">PART 02 · IN-HOUSE AI CREATIVE STUDIO BY HEO GON</div>
-        <h1 style="font-size:clamp(28px, 3.2vw, 44px); font-weight:800; color:#ffffff; margin-bottom:10px;">
-          단 한 장의 제품 사진에서 글로벌 메인배너 필름과 4개국 화보까지
-        </h1>
-        <p style="font-size:15px; color:#cfccc4; max-width:840px; line-height:1.65;">
-          해외 로케이션 섭외, 외국인 모델 에이전시, 스튜디오 대관 없이 인하우스 AI 파이프라인(Nano Banana 3 · Kling 4.0 · Blender 5.2 · FFmpeg 마스터링)만으로 실제 럭셔리 패션 하우스 수준의 영상과 비주얼 에셋을 즉시 생산합니다.
-        </p>
-
-        <div class="studio-kpi-strip">
-          <div class="studio-kpi-item">
-            <small>캠페인 화보 1컷당 직접 제작 단가</small>
-            <strong>약 ₩200 / 컷</strong>
-          </div>
-          <div class="studio-kpi-item">
-            <small>시즌 촬영·로케이션 외주비 절감</small>
-            <strong>80% ~ 95% 절감</strong>
-          </div>
-          <div class="studio-kpi-item">
-            <small>기획부터 메인배너 영상 납품 리드타임</small>
-            <strong>4주 → 당일(4시간)</strong>
-          </div>
-          <div class="studio-kpi-item">
-            <small>글로벌 로컬라이징 동시 산출</small>
-            <strong>KR · EN · JP · CN</strong>
-          </div>
+  <!-- ========================================================================
+       PART 02 — AI CONTENT STUDIO (Results + 1:1 Authentic Proof)
+       ======================================================================== -->
+  <main id="view-studio" class="part-view" aria-labelledby="ptab-studio">
+    <div class="container" style="padding-top:40px;">
+      <div class="section-head" style="margin-bottom:12px;">
+        <div>
+          <span class="eyebrow">PART 02 · AI CONTENT STUDIO &amp; AUTHENTIC DETAIL LOCK</span>
+          <h1 class="serif-section">Editorial Production &amp; Provenance</h1>
+          <p class="lead-copy">
+            모든 캠페인 키프레임(7종)과 글로벌 로케이션 화보(10종)는 공식몰 정품 원본(<code>--ref</code>)과 시맨틱 보호 마스크를 결합해 제작되었으며, Gate 03a 승인(17/17컷, 96~99점) 후 Kling 4.0(1080p, 시작·종료 프레임 고정) 및 FFmpeg 576프레임 마스터링을 거쳤습니다.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="ev-badge ev-badge--observed">정품 레퍼런스 9종 · SHA-256 고정</span>
+          <span class="ev-badge ev-badge--proven">Gate 03a PASS · 17/17 승인</span>
         </div>
       </div>
-    </div>
 
-    <!-- 2-1. 메인 배너 캠페인 필름 극장 & 6샷 디렉팅 브레이크다운 -->
-    <div class="studio-block">
-      <div class="container">
-        <div class="store-sec-head">
+      <nav class="subnav-tabs" role="tablist" aria-label="콘텐츠 스튜디오 세부 섹션">
+        <button type="button" class="subnav-btn" role="tab" aria-selected="true" data-studio-tab="film">01 Campaign Film</button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-studio-tab="editorial">02 Product-to-Editorial</button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-studio-tab="pdp-lab">03 Conversion PDP</button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-studio-tab="global">04 Global Adaptation</button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-studio-tab="sampling">05 Digital Sampling</button>
+      </nav>
+
+      <!-- STUDIO 01: Campaign Film & Official Banner Compare (§8.1, R08, R11) -->
+      <section id="studio-panel-film" class="studio-panel is-active">
+        <div class="ops-two-col" style="margin-bottom:48px;">
+          <div class="panel-card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+              <strong>24초 디렉터스 컷 마스터 (1920×1080 · 24fps · 576프레임 정확 출력)</strong>
+              <span class="ev-badge ev-badge--observed" id="studio-video-mode-label">Master 24s · -16.0 LUFS / -2.8 dBTP</span>
+            </div>
+            <video id="studio-master-video" controls playsinline preload="none" data-src="assets/video/the-last-loop-master.mp4" data-poster="assets/video/the-last-loop-poster.webp" style="width:100%;aspect-ratio:16/9;background:#1b2535;"></video>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+              <button type="button" class="btn btn--sm" id="btn-play-master-sound">오리지널 펠트 피아노 사운드 켜고 재생</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-switch-clean-video">타이포 없는 Clean 24s 전환</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <span class="eyebrow">DIRECTOR'S TECHNICAL SPEC · RANSAC LOCKED + MATCH CUT</span>
+            <h2 class="ko-title" style="font-size:24px;margin-bottom:12px;">단일 뮤즈 · 고정 카메라 안정화 · 무팬 15.02px 매치컷</h2>
+            <p style="font-size:14px;color:var(--muted);margin:0 0 16px;">
+              ‘외출 직전 잠든 고양이로 인해 멈춘 1분’의 단일 서사 안에서 컬리 퍼 부츠(C), 브러시드 머플러·장갑 세트(G), 캣 비니(B)의 손·고양이·실뭉치 시간 연속성과 카메라 고정 지시를 엄격히 일치시켰습니다.
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <tbody>
+                  <tr><th>총 길이 / 프레임 / 색공간</th><td class="num">24.000s / 576 frames (24fps CFR · BT.709 일치)</td></tr>
+                  <tr><th>K02→K03 무팬 매치컷</th><td class="num">키프레임 7.76px / 마스터 f83→f0 15.02px (기준 ≤16.0px)</td></tr>
+                  <tr><th>고정 샷 안정성 (K02 · K05)</th><td class="num">K02 중심 (0.01, 0.01)px · K05 배율 0.99995 / 실뭉치 1.83px</td></tr>
+                  <tr><th>K06 엔드 콜라주 분리</th><td>좌측 0..1120px 라이브 필름 / 우측 800px 조판 패널 (겹침 0px)</td></tr>
+                  <tr><th>오디오 마스터링</th><td class="num">24s: -16.0 LUFS (-2.8 dBTP) · 9:16: -16.8 LUFS (-4.5 dBFS)</td></tr>
+                  <tr><th>웹 8초 / 모바일 파생본</th><td class="num">web 192f · mobile 4:5 (포스터 136.8KB) · social 9:16</td></tr>
+                  <tr><th>Kling 4.0 생성 크레딧 범위</th><td class="num">원장 14건(활성 7+대응보관 7) 1,050크레딧 · 미채택 후보 4건 포함 누적 18건 1,350크레딧</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Approved Keyframes Strip -->
+        <div>
+          <span class="eyebrow">APPROVED 6 KEYFRAMES (CLICK TO SEEK MASTER FILM)</span>
+          <div class="keyframe-filmstrip" id="studio-kf-strip"></div>
+          <div id="studio-film-seek-notice" role="status" aria-live="polite" style="display:none;margin-top:10px;padding:8px 12px;background:var(--porcelain);border:1px solid var(--line);font-size:12px;color:var(--muted);"></div>
+        </div>
+
+        <!-- 1920x945 & Full-Width Uncropped Official Banner Comparison (§8.1 & R11) -->
+        <div class="editorial-section--bordered" id="studio-banner-cmp-sec">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">1:1 UNFILTERED BANNER BENCHMARK (1920×945 &amp; FULL-WIDTH UNCROPPED)</span>
+              <h2 class="ko-title">현행 공식몰 배너 4종 원본 vs 신규 캠페인 제안 비교</h2>
+              <p class="lead-copy" style="font-size:14px;">
+                현행 공식 배너 원본에 인위적인 어두운 필터나 해상도 저하를 가하지 않고 비교합니다. 비율이 다른 서브 디프틱(1920×851)까지 좌우 잘림 없이 전폭 확인할 수 있습니다.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" role="group" aria-label="배너 비교 모드">
+              <button type="button" class="btn btn--ghost btn--sm" data-cmp-mode="original">Original (현행 원본)</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-cmp-mode="proposal">Proposal (신규 제안)</button>
+              <button type="button" class="btn btn--sm" data-cmp-mode="split">Compare (50:50 분할 비교)</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-cmp-uncropped" aria-pressed="false">원본 전폭 보기 (무크롭 OFF)</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="official-banner-selector"></div>
+
+          <div class="compare-stage" id="banner-compare-stage">
+            <div class="compare-stage__layer">
+              <img id="cmp-orig-img" src="assets/official/official_banner_1.jpg" alt="락피쉬웨더웨어 현행 공식 배너 원본">
+            </div>
+            <div class="compare-stage__layer compare-stage__proposal-clip" id="cmp-prop-clip">
+              <img src="assets/studio/proposal_banner_1920x945.webp" alt="신규 제안 26FW The Last Loop 1920x945 배너">
+            </div>
+            <div class="compare-divider" id="cmp-divider"></div>
+          </div>
+
+          <div class="compare-slider-row">
+            <label for="cmp-range" style="font-size:13px;font-weight:500;">좌우 분할 위치 조절 (키보드 방향키 · 터치 지원):</label>
+            <input type="range" id="cmp-range" min="0" max="100" value="50" style="flex:1;min-width:180px;min-height:44px;">
+            <span class="num" id="cmp-pct-label" style="font-size:13px;font-weight:600;">50 : 50</span>
+          </div>
+          <div id="cmp-banner-meta" style="padding:10px 18px;background:var(--studio-white);border:1px solid var(--line);border-top:0;font-size:12px;color:var(--muted);"></div>
+
+          <dl class="provenance-strip">
+            <div><dt>SOURCE</dt><dd>Original product photography (SHA-256 verified)</dd></div>
+            <div><dt>REFERENCE</dt><dd>Exact SKU (#4406, #4537, #4371) &amp; approved muse K01</dd></div>
+            <div><dt>PROCESS</dt><dd>Reference-guided editorial + mask lock + Kling 4.0 (start+tail)</dd></div>
+            <div><dt>STATUS</dt><dd>Gate 03a Approved (97–98 pts · <code>bb4ff345…</code>)</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- STUDIO 02: Product-to-Editorial (§8.2 & R11) -->
+      <section id="studio-panel-editorial" class="studio-panel">
+        <div class="section-head">
           <div>
-            <div class="eyebrow-tag">CREATIVE DELIVERABLE 01 · FULL-BLEED HERO FILM</div>
-            <h2 class="sec-title-lg">시네마틱 메인배너 필름 디렉터스 컷 &amp; 샷별 브레이크다운</h2>
-          </div>
-          <div style="font-size:13px; color:var(--ink-muted);">
-            단조로운 전신 샷 나열을 배제하고 <strong>100mm 매크로 물보라 → 85mm 인물 감정선 → 50mm 발걸음 → 35mm 설경 선룸</strong>으로 교차 편집한 24초 마스터 필름
-          </div>
-        </div>
-
-        <div class="cinema-showcase-grid">
-          <div class="cinema-stage-box">
-            <video id="studioTheaterVideo" src="assets/media/v2/rockfish_master_2027.mp4" poster="assets/media/v2/kf_01_macro_splash.jpg" controls autoplay muted loop playsinline></video>
-            <div class="cinema-stage-bar">
-              <span id="studioNowPlayingLabel"><strong>현재 재생:</strong> 2027 Master Campaign Film (6-Shot 35mm Kodak Film Grade · 1080p)</span>
-              <button class="btn-hero-white" style="padding:7px 14px; font-size:12px;" onclick="toggleCinemaAudio()">앰비언트 피아노·빗소리 BGM 토글</button>
-            </div>
-          </div>
-
-          <div class="shot-breakdown-list">
-            <button class="shot-card-btn active" onclick="playStudioShot('assets/media/v2/rockfish_master_2027.mp4', '2027 Master Campaign Film (전체 6샷 마스터 편집본)', this)">
-              <img src="assets/media/v2/kf_02_muse_portrait.jpg" alt="Master Cut" />
-              <div>
-                <div style="font-size:11px; font-weight:700; color:var(--ink-muted);">MASTER EDIT · 24 SEC</div>
-                <strong style="font-size:13.5px;">전체 마스터 필름 (Born in Cornwall, Worn in Every Weather)</strong>
-                <div style="font-size:12px; color:var(--ink-body);">35mm 필름 그레인 · 리듬 컷 편집 · 시즌 타이틀 락업 통합본</div>
-              </div>
-            </button>
-
-            <button class="shot-card-btn" onclick="playStudioShot('assets/media/v2/v2_shot1_splash.mp4', 'Shot 01 — 100mm Macro Puddle Splash (버터 레인부츠 & 오트밀 니트삭스)', this)">
-              <img src="assets/media/v2/kf_01_macro_splash.jpg" alt="Shot 01" />
-              <div>
-                <div style="font-size:11px; font-weight:700; color:var(--ink-muted);">SHOT 01 · 100MM MACRO · 60FPS</div>
-                <strong style="font-size:13.5px;">The First Drop — 콘월 돌바닥 빗물 스플래시</strong>
-                <div style="font-size:12px; color:var(--ink-body);">첫 1초 시선 고정용 초근접 방수 질감 &amp; 물방울 물리 연출</div>
-              </div>
-            </button>
-
-            <button class="shot-card-btn" onclick="playStudioShot('assets/media/v2/v2_shot2_muse.mp4', 'Shot 02 — 85mm Cottage Window Portrait (모헤어 니트 보닛 & 티타임)', this)">
-              <img src="assets/media/v2/kf_02_muse_portrait.jpg" alt="Shot 02" />
-              <div>
-                <div style="font-size:11px; font-weight:700; color:var(--ink-muted);">SHOT 02 · 85MM PORTRAIT</div>
-                <strong style="font-size:13.5px;">The Gaze — 비 맺힌 창가와 모헤어 보닛 뮤즈</strong>
-                <div style="font-size:12px; color:var(--ink-body);">락피쉬 특유의 친밀한 시선 교환과 찻잔 김의 섬세한 모션</div>
-              </div>
-            </button>
-
-            <button class="shot-card-btn" onclick="playStudioShot('assets/media/v2/v2_shot3_maryjane.mp4', 'Shot 03 — 50mm Low-Angle Tracking (벨라 버건디 벨벳 메리제인)', this)">
-              <img src="assets/media/v2/kf_03_maryjane_step.jpg" alt="Shot 03" />
-              <div>
-                <div style="font-size:11px; font-weight:700; color:var(--ink-muted);">SHOT 03 · 50MM LOW TRACKING</div>
-                <strong style="font-size:13.5px;">After the Rain — 벨라 퀼티드 메리제인 워킹</strong>
-                <div style="font-size:12px; color:var(--ink-body);">젖은 라임스톤 위 랜턴 반사광과 새틴 리본·시어 삭스 디테일</div>
-              </div>
-            </button>
-
-            <button class="shot-card-btn" onclick="playStudioShot('assets/media/v2/v2_shot4_winter.mp4', 'Shot 04 — 35mm Sunroom Crane (클라우디 시어링 부츠 & 화이트 캣)', this)">
-              <img src="assets/media/v2/kf_04_winter_cozy.jpg" alt="Shot 04" />
-              <div>
-                <div style="font-size:11px; font-weight:700; color:var(--ink-muted);">SHOT 04 · 35MM WINTER CHAPTER</div>
-                <strong style="font-size:13.5px;">Tangled in Snow — 설경 선룸과 시어링 퍼 부츠</strong>
-                <div style="font-size:12px; color:var(--ink-body);">현행 공식몰 겨울 배너의 정지 화보를 살아 움직이는 시네마로 확장</div>
-              </div>
-            </button>
-
-            <button class="shot-card-btn" onclick="playStudioShot('assets/media/v2/v2_shot5_node.mp4', 'Shot 05 — Urban Architectural Gorpcore (Rockfish Node)', this)">
-              <img src="assets/media/v2/kf_05_node_urban.jpg" alt="Shot 05" />
-              <div>
-                <div style="font-size:11px; font-weight:700; color:var(--ink-muted);">SHOT 05 · ROCKFISH NODE</div>
-                <strong style="font-size:13.5px;">Urban Mist — 성수 노출콘크리트 고프코어 스트라이드</strong>
-                <div style="font-size:12px; color:var(--ink-body);">서브 레이블 Node의 감도를 높이는 테크니컬 쉘 &amp; 스니커즈 컷</div>
-              </div>
-            </button>
+            <span class="eyebrow">01 ORIGINAL → 02 DETAIL LOCK → 03 EDITORIAL</span>
+            <h2 class="ko-title">정품 스튜디오 컷 9종 + 미착용 디테일(QD)의 1:1 보존 검증</h2>
+            <p class="lead-copy" style="font-size:14px;">
+              모든 로케이션은 <strong>AI 연출 이미지</strong>이며 현지 촬영을 사칭하지 않습니다. 각 제품 고유의 보호 영역(퍼·리본·버클·고어밴드·니트 이어플랩 등), 실제 생성 시각(UTC), 참조 파일 해시 및 확대 디테일을 결과별로 투명하게 공개합니다.
+            </p>
           </div>
         </div>
 
-        <!-- 현행 공식몰 정지 배너 vs 신규 AI 시네마 배너 1:1 비교 -->
-        <div class="banner-vs-grid">
-          <div class="vs-panel">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12.5px;">
-              <strong>AS-IS · 현재 공식몰 메인 배너 (정지 이미지 슬라이드)</strong>
-              <span style="color:var(--ink-muted);">OBSERVED (2026.12 캡처)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;" id="p2e-sku-buttons" role="group" aria-label="화보 검증 상품 선택"></div>
+        <div id="p2e-mount"></div>
+      </section>
+
+      <!-- STUDIO 03: Conversion PDP (§8.4) -->
+      <section id="studio-panel-pdp-lab" class="studio-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">REVIEW-GROUNDED CONVERSION ARCHITECTURE · SKU C (#4406)</span>
+            <h2 class="ko-title">실제 구매자 관심사 기반 상세페이지 4단 설득 구조</h2>
+            <p class="lead-copy" style="font-size:14px;">
+              29CM 실제 구매 후기(상품 #3562915 · Beige 옵션에서 퍼 촉감·리본 색감 확인, 양말 착용 시 사이즈감·우천 관리 항목은 동일 상품 내 타 컬러 후기 포함)에서 확인된 핵심 관심사 4가지를 해결하는 상세 구성입니다. 검증되지 않은 26FW 백분율 통계나 임의 전환율 상승치는 표기하지 않습니다.
+            </p>
+          </div>
+          <span class="ev-badge ev-badge--observed">후기 정성 근거 확인 · 가짜 통계 배제</span>
+        </div>
+
+        <div class="conv-blocks">
+          <article class="conv-block">
+            <span class="eyebrow">01 / THE TEXTURE</span>
+            <h3 style="margin:0;font-size:22px;font-weight:500;">가까이에서 보이는 작은 컬.</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">풍성한 퍼의 결이 겨울의 실루엣을 부드럽게 완성합니다. 정품 원본(<code>sku_curly_fur_boot.jpg</code>)의 실제 파일 밀도를 왜곡 없이 확대해 제시합니다.</p>
+            <div style="aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:var(--studio-white);">
+              <img src="assets/official/sku_curly_fur_boot.jpg" alt="CURLY FUR BOOTS MIDDLE 정품 퍼 파일 클로즈업" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:48% 34%;transform:scale(1.85);">
             </div>
-            <img src="assets/media/asis_official_banner.jpg" alt="현재 락피쉬 공식몰 메인 정지 배너" />
-            <p style="font-size:12.5px; color:var(--ink-body);">감성적인 콜라주 컷이나 정지 이미지로만 구성되어 있으며, 초기 접속 시 2개의 프로모션 팝업에 절반이 가려지고 서브라인(Node)은 외부 Vimeo 차단 이슈가 발생합니다.</p>
+          </article>
+
+          <article class="conv-block">
+            <span class="eyebrow">02 / THE RIBBON</span>
+            <h3 style="margin:0;font-size:22px;font-weight:500;">묶는 방식에 따라 달라지는 한 켤레.</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">아이보리 사틴 끈의 교차 경로와 은은한 메탈 팁 디테일을 정품 구조와 동일하게 보존하여 착용 시 발목 실루엣을 직관적으로 보여줍니다.</p>
+            <div style="aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:var(--studio-white);">
+              <img src="assets/studio/keyframes/K03.webp" alt="사틴 리본 매듭과 메탈 팁 디테일 (AI 연출 이미지)" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:55% 52%;">
+            </div>
+          </article>
+
+          <article class="conv-block">
+            <span class="eyebrow">03 / FIND YOUR FIT</span>
+            <h3 style="margin:0;font-size:22px;font-weight:500;">겨울 양말과 함께 신으실 예정인가요?</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">평소 착용 사이즈와 겨울 양말 두께에 따른 공식 출시 옵션(230 / 240 / 250) 안내를 즉시 확인합니다.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label for="conv-usual-size" style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">평소 신발 사이즈</label>
+                <select id="conv-usual-size" class="input-field">
+                  <option value="230">230 mm</option>
+                  <option value="235">235 mm</option>
+                  <option value="240" selected>240 mm</option>
+                  <option value="245">245 mm</option>
+                </select>
+              </div>
+              <div>
+                <label for="conv-sock-type" style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">함께 신을 양말 두께</label>
+                <select id="conv-sock-type" class="input-field">
+                  <option value="thin">일반 얇은 양말 / 타이츠</option>
+                  <option value="thick" selected>두꺼운 겨울 울 양말</option>
+                </select>
+              </div>
+            </div>
+            <div id="conv-fit-output" style="padding:12px 14px;background:var(--porcelain);border:1px solid var(--line);font-size:13px;"></div>
+          </article>
+
+          <article class="conv-block">
+            <span class="eyebrow">04 / CARE BEFORE YOU GO</span>
+            <h3 style="margin:0;font-size:22px;font-weight:500;">퍼의 결이 오래 유지되도록, 비가 오는 날에는 다른 슈즈를 권합니다.</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">무조건 구매를 유도하는 대신 우천 시 취약점을 정직하게 고지하고 방수 러버 라인업인 <strong>TRAIL RAINBOOTS (Ecru)</strong>로 자연스럽게 교차 제안합니다.</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px;border:1px solid var(--line);background:var(--paper);flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="assets/official/sku_original_rainboot.jpg" alt="TRAIL RAINBOOTS Ecru" loading="lazy" style="width:64px;height:76px;object-fit:cover;border:1px solid var(--line);">
+                <div>
+                  <strong style="font-size:13px;display:block;">[X GOYOWEAR] TRAIL RAINBOOTS</strong>
+                  <span style="font-size:12px;color:var(--muted);">Ecru · ₩165,000 · 우천 검증 러버 부츠</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm" data-open-pdp="R">레인부츠 PDP 보기 →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- STUDIO 04: Global Adaptation (§8.5) -->
+      <section id="studio-panel-global" class="studio-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">KR / JP / CN MULTI-MARKET LOCALIZATION (12 ASSETS)</span>
+            <h2 class="ko-title">동일 캠페인 키프레임 기반 3개국 4규격 조판 자동화</h2>
+            <p class="lead-copy" style="font-size:14px;">
+              번역투 직역이 아닌 각 언어권 패션 매거진 문법과 오프라인 서브셋 전용 서체(Pretendard · Noto Sans JP · Noto Sans SC)로 조판했습니다. 국가별 판매가·관세·통관 조건은 실제 검증 데이터 확보 전까지 임의 표기하지 않습니다.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;" role="group" aria-label="국가별 에셋 전환">
+            <button type="button" class="btn btn--sm" data-social-lang="kr">KR 한국어</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-social-lang="jp">JP 日本語</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-social-lang="cn">CN 简体中文</button>
+          </div>
+        </div>
+
+        <div id="social-localization-mount"></div>
+
+        <div class="panel-card" style="margin-top:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <strong>세로형 9:16 숏폼 영상 안전영역 검증 (상단 180px · 하단 300px UI 비간섭 설계)</strong>
+            <span class="ev-badge ev-badge--observed">1080×1920 전용 구도 · -16.8 LUFS / -4.5 dBFS</span>
+          </div>
+          <div class="ops-two-col" style="align-items:center;">
+            <div style="max-width:300px;margin:0 auto;border:1px solid var(--ink);background:var(--studio-white);">
+              <video id="studio-social-video" controls muted loop playsinline preload="none" data-src="assets/video/the-last-loop-social.mp4" data-poster="assets/video/the-last-loop-mobile-poster.webp" style="width:100%;aspect-ratio:9/16;"></video>
+            </div>
+            <div>
+              <p style="font-size:14px;color:var(--muted);margin:0 0 12px;">
+                가로 16:9 마스터를 단순 중앙 크롭하면 인물이나 컬리 부츠가 잘립니다. 이를 방지하기 위해 <code>K01_vertical_9x16</code> 전용 세로 구도를 별도 생성·승인받아 머리 위 여백(y=212px)에 타이틀을 배치하고, 하단 부츠 끝선과 플랫폼 UI 안전영역(하단 300px)을 확보했습니다.
+              </p>
+              <p style="font-size:12px;color:var(--pewter);margin:0;">Kling 4.0 Start+Tail Locked Vertical ID: <code>AZ0tFbdHX7I2dM4G3az0OSeB-eoNhWHHN2ii0vxJyHJ1c_VqXaVv1iGk-4Gm6-CMrxpuQGOg</code></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDIO 05: Digital Sampling (§09 & R15) -->
+      <section id="studio-panel-sampling" class="studio-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">BLENDER 5.2 LTS &amp; UNREAL ENGINE 5.9.0 STATICMESH VERIFICATION</span>
+            <h2 class="ko-title">L0 비례 연구 디지털 샘플 및 Blender · Unreal 5.9 교차 검증</h2>
+            <p class="lead-copy" style="font-size:14px;">
+              단일 정품 사진에 기반한 현재 3D 자산은 <strong>L0 외관 비례 연구 모델(SIMULATION)</strong>이며 실물 캘리퍼스 계측을 마친 L2 디지털 트윈으로 과장하지 않습니다. 모든 GLB는 <code>1 BU = 1.0m = Unreal 100.0cm</code>, 바닥 접지면 <code>Z=0</code>, 스케일 <code>(1,1,1)</code> 계약을 준수합니다.
+            </p>
+          </div>
+          <span class="ev-badge ev-badge--simulation">L0 비례 연구 모델 · SIMULATION</span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;" id="webgl-model-btns"></div>
+
+        <div class="webgl-layout">
+          <div>
+            <div class="webgl-stage" id="webgl-canvas-mount">
+              <div class="webgl-overlay-badge">L0 외관 비례 연구 · 내부 실측 아님</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--studio-white);border:1px solid var(--line);border-top:0;flex-wrap:wrap;">
+              <span id="webgl-status-text" style="font-size:12px;color:var(--muted);">탭 진입 시 3D 엔진이 지연 로드됩니다.</span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-3d-turntable" aria-pressed="true">자동 회전 ON</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-3d-wireframe" aria-pressed="false">와이어프레임 보기</button>
+              </div>
+            </div>
+
+            <div id="webgl-compare-render-box" class="panel-card" style="margin-top:18px;"></div>
           </div>
 
-          <div class="vs-panel" style="border-color:var(--ink);">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12.5px;">
-              <strong>TO-BE · AI 인하우스 제작 풀스크린 메인배너 필름</strong>
-              <span style="font-weight:700;">자체 CDN 즉시 재생 · 외주비 ₩0</span>
+          <div class="panel-card">
+            <span class="eyebrow">MODEL METRICS · LOD · ACTUAL UE 5.9 IMPORT BOUNDS</span>
+            <h3 id="webgl-model-title" style="margin:0 0 8px;font-size:18px;font-weight:500;">BELLA QUILTED MARYJANES — COMBI PINK (L0)</h3>
+            <p id="webgl-model-note" style="margin:0 0 14px;font-size:13px;color:var(--muted);"></p>
+            <div id="webgl-live-metrics" style="padding:12px;background:var(--porcelain);border:1px solid var(--line);font-size:13px;margin-bottom:16px;"></div>
+
+            <span class="eyebrow">예상 치수(Expected) vs Unreal Engine 5.9.0 실제 StaticMesh 임포트 실측(Imported)</span>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>대상 자산</th><th class="num">Blender 5.2 예상(cm)</th><th class="num">UE 5.9 임포트 실측(cm)</th><th>검증 근거</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>unit_cube_1m.glb</code></td><td class="num">100.0 × 100.0 × 100.0</td><td class="num">100.0 × 100.0 × 100.0</td><td><code>StaticMesh.get_bounds()</code> 오차 0.000cm (1 Mesh · 12 Tris)</td></tr>
+                  <tr><td><code>seongsu_2f_concept_l0</code></td><td class="num">1400.0 × 800.0 × 310.0</td><td class="num">1400.0 × 800.0 × 310.0</td><td>UE 5.9 D3D12 동일카메라 전/후·동선 및 165cm 눈높이 렌더 검증</td></tr>
+                  <tr><td><code>rf_bella_combi_pink_l0</code></td><td class="num">27.4 × 27.9 × 5.7 (L0 쌍 외곽)</td><td class="num">27.4 × 27.9 × 5.7 (28 Meshes)</td><td>정품 동일 우하향 투영 · 2K 압축 UV 3종 · +2.0mm 투톤 스트랩</td></tr>
+                  <tr><td><code>rf_trail_ecru_l0</code></td><td class="num">36.3 × 22.4 × 20.9 (L0 쌍 외곽)</td><td class="num">36.3 × 22.4 × 20.9 (20 Meshes)</td><td>밀착 라운드 토캡·코만도 러그 일체형 아웃솔 · 2K 압축 UV 4종</td></tr>
+                </tbody>
+              </table>
             </div>
-            <video src="assets/media/v2/rockfish_master_2027.mp4" poster="assets/media/v2/kf_01_macro_splash.jpg" autoplay muted loop playsinline></video>
-            <p style="font-size:12.5px; color:var(--ink-body);">락피쉬 고유의 니트·고양이·빗방울·영국 코티지 감성을 완벽히 계승하면서도, 시네마틱 카메라 워크와 실시간 기상 연동으로 브랜드 격을 한 단계 끌어올립니다.</p>
+
+            <figure style="margin:16px 0 0;border:1px solid var(--line);background:var(--paper);padding:10px;">
+              <img src="assets/studio/3d-renders/Seongsu2F_ue59_before_after_same_cam.webp" alt="Unreal Engine 5.9 동일 카메라 집기 재배치 전후 및 방문객 동선 비교 렌더" loading="lazy" width="972" height="332" style="width:100%;height:auto;border:1px solid var(--line);margin-bottom:8px;">
+              <img src="assets/studio/3d-renders/Seongsu2F_ue59_entrance_eyelevel_165cm.webp" alt="Unreal Engine 5.9 성수 2F 입구 165cm 눈높이 실제 매장 크기 카메라 테스트" loading="lazy" width="600" height="400" style="width:100%;height:auto;border:1px solid var(--line);">
+              <figcaption style="margin-top:6px;font-size:11px;color:var(--muted);"><strong>Unreal Engine 5.9.0 D3D12 실측 캡처 (§9.6):</strong> 상단 — 공통 카메라(<code>UE (1350, -1480, 980)cm → (680, -380, 70)cm, FOV 55.8°</code> ≡ Blender 34mm) 기준 재배치 전/후 및 <code>12.0m</code> 동선·<code>t=540s</code> 방문객 비교 / 하단 — 입구 눈높이(<code>Z=165cm, 28mm</code>) 매장 스케일 카메라 테스트</figcaption>
+            </figure>
           </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       PART 03 — COMMERCIAL OPERATIONS (Rust i128 WASM + C++20 WASM Console)
+       ======================================================================== -->
+  <main id="view-ops" class="part-view" aria-labelledby="ptab-ops">
+    <div class="container" style="padding-top:40px;">
+      <div class="section-head" style="margin-bottom:16px;">
+        <div>
+          <span class="eyebrow">PART 03 · COMMERCIAL OPERATIONS &amp; FINANCIAL HONESTY</span>
+          <h1 class="serif-section">AI Operations, Store Simulation &amp; Rust P&amp;L</h1>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="ev-badge ev-badge--observed">공식몰 실측 · OBSERVED</span>
+          <span class="ev-badge ev-badge--proven">전직장 실증 · PROVEN</span>
+          <span class="ev-badge ev-badge--simulation">가정 시뮬레이션 · SIMULATION</span>
         </div>
       </div>
-    </div>
 
-    <!-- 2-2. 원본 제품 누끼 1장 -> 글로벌 4대 로케이션 에디토리얼 확장 -->
-    <div class="studio-block" style="background:var(--bg-white);">
-      <div class="container">
-        <div class="store-sec-head">
-          <div>
-            <div class="eyebrow-tag">CREATIVE DELIVERABLE 02 · ONE PRODUCT TO GLOBAL LOOKBOOK</div>
-            <h2 class="sec-title-lg">스튜디오 제품 컷 1장 → 글로벌 로케이션 화보 무한 확장</h2>
-          </div>
-          <div style="font-size:13px; color:var(--ink-muted);">
-            좌측에서 원본 제품을 선택하면 AI가 제품의 형태·굽·리본·질감을 보존한 채 확장한 로케이션 화보를 확인합니다.
-          </div>
+      <!-- Today's Priority Check Bar (§10.1) -->
+      <div class="ops-today-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <strong style="font-size:14px;letter-spacing:0.04em;">오늘 확인할 핵심 운영 항목 (COMMERCIAL OPERATIONS · SIMULATION / KRW)</strong>
+          <span style="font-size:12px;color:var(--muted);">외부 광고·카페24 실서버 API 미연결 안전 샌드박스 모드 (외부 요청 0건)</span>
         </div>
-
-        <div class="lookbook-expander">
-          <div class="source-sku-panel">
-            <div class="eyebrow-tag">INPUT · STUDIO ORIGINAL SKU</div>
-            <div class="source-sku-tabs">
-              <button class="btn-line active" onclick="selectLookbookSku('rainboot', this)">레인부츠</button>
-              <button class="btn-line" onclick="selectLookbookSku('maryjane', this)">벨라 메리제인</button>
-              <button class="btn-line" onclick="selectLookbookSku('winter', this)">시어링 부츠</button>
-              <button class="btn-line" onclick="selectLookbookSku('node', this)">Node 스니커즈</button>
-            </div>
-            <img id="lbSourceImg" src="assets/media/prod_rainboot.jpg" alt="원본 제품 스튜디오 컷" style="width:100%; aspect-ratio:1/1; object-fit:cover; border:1px solid var(--line);" />
-            <div style="font-size:12.5px; line-height:1.6; color:var(--ink-body);" id="lbSourceMeta">
-              <strong>원본 입력:</strong> 오리지널 브리티시 레인부츠 기본 스튜디오 컷 1장<br />
-              <strong>보존 요소:</strong> 버터 크림 컬러톤, 올리브 폭싱 라인, 측면 황동 버클 비례 100% 고정
-            </div>
-          </div>
-
-          <div class="generated-scenes-grid" id="lbGeneratedGrid"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;font-size:13px;">
+          <div id="ops-today-item-01" style="padding:10px 12px;background:var(--paper);border:1px solid var(--line);"><strong>01</strong> 성수점 240 옵션 판매가능재고 소진 (한남점 여유 ATP 3족 검토 · 온라인 가용 230·250)</div>
+          <div style="padding:10px 12px;background:var(--paper);border:1px solid var(--line);"><strong>02</strong> 강수 예보 반영 트레일 레인부츠 발주량 검토 (12족 → 16족)</div>
+          <div style="padding:10px 12px;background:var(--paper);border:1px solid var(--line);"><strong>03</strong> 광고 유입 주력 상품의 품절 옵션 및 공식몰 오류 링크 점검</div>
         </div>
       </div>
-    </div>
 
-    <!-- 2-3. 고전환 상세페이지(PDP) 자동 설계 & 3개국(KR/JP/CN) SNS 퍼포먼스 소재 -->
-    <div class="studio-block">
-      <div class="container">
-        <div class="store-sec-head">
-          <div>
-            <div class="eyebrow-tag">CREATIVE DELIVERABLE 03 &amp; 04 · CONVERSION PDP &amp; GLOBAL SOCIAL ADS</div>
-            <h2 class="sec-title-lg">리뷰 데이터 기반 ‘팔리는 상세페이지’ &amp; 한·일·중 맞춤 광고 소재</h2>
+      <nav class="subnav-tabs" role="tablist" aria-label="운영 시스템 5대 모듈">
+        <button type="button" class="subnav-btn" role="tab" aria-selected="true" data-ops-tab="audit">01 Commerce Audit</button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-ops-tab="demand">02 Demand Planning</button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-ops-tab="crm">03 Customer &amp; CRM</button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-ops-tab="store">04 Store Operations</button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-ops-tab="erp-pnl">05 Global ERP &amp; P&amp;L</button>
+      </nav>
+
+      <!-- OPS 01: Commerce Audit & 5-Step Closed Loop (§10.2 & R12) -->
+      <section id="ops-panel-audit" class="ops-panel is-active">
+        <div class="ops-5point-grid">
+          <div class="ops-5point-card"><strong>1. 현재 확인한 문제</strong><p>첫 화면 레이어 팝업 2종(28.72% 차폐), <code>/category/ALL/88/</code> 에러 화면, 주력 240 옵션 품절 랜딩 누수.</p></div>
+          <div class="ops-5point-card"><strong>2. 판단의 근거 데이터</strong><p>2026-12-14 공식몰 실측 캡처 3종(OBSERVED) 및 Rust WASM 공헌이익·집계범위 검증(SIMULATION).</p></div>
+          <div class="ops-5point-card"><strong>3. 권장 변경안</strong><p>팝업 제거 후 28px 공지화, 품절 옵션 후순위 정렬, 품절 집중 광고 일예산 10만→7만 원 조정.</p></div>
+          <div class="ops-5point-card"><strong>4. 예상 결과와 불확실성</strong><p>품절 랜딩 광고비 누수 완화 기대. 단, 반품 확정 전 공헌이익은 14일 후 재검증 필요.</p></div>
+          <div class="ops-5point-card"><strong>5. 승인 및 롤백 경로</strong><p>검증→사람 승인→단일 고유 ID 실행 순서를 강제하며 부분 실패 시 자동 보상 롤백, 롤백 실패 시 즉시 HALTED 전환.</p></div>
+        </div>
+
+        <!-- Observed Technical Audit Evidence -->
+        <div class="panel-card" style="margin-bottom:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <strong>현행 공식몰 실측 기술·UX 감사 기록 (2026-12-14 기준 관찰 사실)</strong>
+            <span class="ev-badge ev-badge--observed">OBSERVED · source_confirmed</span>
           </div>
-          <div style="font-size:13px; color:var(--ink-muted);">
-            과장된 기계식 문구를 배제하고 실제 고객 리뷰의 구매 망설임 요인을 정면 해소하는 전환 설계
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+            <figure style="margin:0;border:1px solid var(--line);background:var(--paper);">
+              <img src="assets/official/audit_01_home_popups.png" alt="공식몰 첫 방문 팝업 2종 실측 캡처" style="aspect-ratio:16/10;object-fit:cover;width:100%;" loading="lazy">
+              <figcaption style="padding:12px;font-size:12px;">
+                <strong>첫 방문 팝업 차폐 28.72%</strong><br>
+                1440×900 뷰포트에서 좌측 프로모션 팝업 2개(490×420, 490×340)가 캠페인 영역을 가림. 스크립트 요소 60개 및 GTM 2개·GA4 2개·AW 태그 2회 로드 관찰.
+              </figcaption>
+            </figure>
+            <figure style="margin:0;border:1px solid var(--line);background:var(--paper);">
+              <img src="assets/official/audit_02_all_404.png" alt="ALL 카테고리 에러 화면 실측 캡처" style="aspect-ratio:16/10;object-fit:cover;width:100%;" loading="lazy">
+              <figcaption style="padding:12px;font-size:12px;">
+                <strong><code>/category/ALL/88/</code> 카페24 에러 화면</strong><br>
+                관찰 시점 해당 경로 진입 시 상품 목록 대신 기본 에러 안내가 노출되어 전체 상품 탐색 동선이 단절됨.
+              </figcaption>
+            </figure>
+            <figure style="margin:0;border:1px solid var(--line);background:var(--paper);">
+              <img src="assets/official/audit_03_node_vimeo_block.png" alt="NODE 매거진 외부 영상 연결 오류 캡처" style="aspect-ratio:16/10;object-fit:cover;width:100%;" loading="lazy">
+              <figcaption style="padding:12px;font-size:12px;">
+                <strong>NODE 페이지 외부 영상 연결 안내</strong><br>
+                외부 플레이어 연결 오류 시 대체 포스터 없이 에러 문구가 노출됨 (PART 01에서는 로컬 비디오+경량 포스터+정품 스튜디오 3중 폴백 적용).
+              </figcaption>
+            </figure>
           </div>
         </div>
 
-        <div class="pdp-and-social-grid">
-          <!-- 좌측: 실제 스크롤 가능한 고전환 상세페이지 시안 -->
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <strong style="font-size:14px;">AI 전환형 상세페이지(PDP) 자동 기획·디자인 실물 (내부 스크롤)</strong>
-              <span style="font-size:11.5px; color:var(--ink-muted);">고객 리뷰 4,200건 페인포인트 추출 반영</span>
+        <!-- 5-Step Daily Closed-Loop Interactive Console -->
+        <div class="ops-two-col" id="ops-audit-console-row">
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+              <strong>STEP 1 &amp; 2 · Rust WASM 광고 공헌이익 진단 및 집계 범위 교차 검증</strong>
+              <span class="ev-badge ev-badge--simulation">RUST WASM · SIMULATION</span>
             </div>
-            <div class="pdp-preview-frame">
-              <div class="pdp-slice" style="background:#141413; color:#ffffff;">
-                <div style="font-size:10.5px; letter-spacing:0.12em; color:#b5b2a8;">POINT 01 · REVIEW HOOK</div>
-                <h4 style="font-size:20px; margin:6px 0 8px;">“레인부츠는 무겁고 종아리가 답답하다는 편견, 640g 밸런스로 끝냈습니다.”</h4>
-                <p style="font-size:12.5px; color:#d4d1c8;">장시간 성수·도쿄 도보 여행에서도 발목 피로도를 낮추는 천연고무 배합비와 한국인 종아리 둘레 맞춤 여유분 설계</p>
+            <div class="table-wrap">
+              <table class="data-table" id="audit-cross-table"></table>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin:10px 0 16px;">
+              Rust <code>compute_ad_contribution</code> 산식: <code>net_sales = paid_sales - refunds</code>, <code>cm_after_ads = cm_before_ads - ad_spend</code>. 집계 기간·어트리뷰션 범위가 불일치하는 행(R)은 손익분기 ROAS 산출을 자동 보류합니다.
+            </p>
+
+            <strong style="font-size:13px;display:block;margin-bottom:8px;">STEP 3 · 변경 전(Before) → 변경 후(After) 5대 항목 비교표 (#4406 · 240)</strong>
+            <div class="table-wrap" id="ad-diff-table-wrap"></div>
+          </div>
+
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+              <strong>STEP 3~5 · 사전 승인 상태 머신 (순서 강제 · 중복 실행 차단 · 보상 롤백)</strong>
+              <span class="ev-badge ev-badge--simulation" id="ad-current-opid">ID: OP-20261215-RF240-001</span>
+            </div>
+
+            <div class="state-stepper" id="ad-state-stepper" aria-label="실행 상태 머신"></div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-ad-validate">1. 교차 검증 (VALIDATED)</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-ad-approve">2. 담당자 승인 (HUMAN_APPROVED)</button>
+              <button type="button" class="btn btn--sm" id="btn-ad-execute">3. 드라이런 실행 (VERIFIED)</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-ad-close-wave">4. 익일 대조 마감 (CLOSED)</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-ad-partial-rollback">부분 실패 → 자동 보상 롤백 시험</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-ad-halt-test">롤백 실패 → 즉시 중단(HALTED) 시험</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-ad-new-draft">새 작업 초안 발급 (신규 고유 ID)</button>
+            </div>
+
+            <div id="ad-step5-review" style="padding:12px 14px;background:var(--paper);border:1px solid var(--line);font-size:12px;margin-bottom:10px;"></div>
+
+            <div id="ad-oplog-meta" style="font-size:11px;color:var(--muted);margin-bottom:4px;">세션 저장 정책: 실행 잠금 작업 ID 전량 보존 · 운영 이력 로그 최근 500줄 세션 보존</div>
+            <div id="ad-oplog-box" style="padding:12px;background:var(--porcelain);border:1px solid var(--line);font-size:12px;font-family:monospace;white-space:pre-wrap;max-height:220px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPS 02: Demand Planning (§10.3 & R13 — Rust WASM compute_md_order) -->
+      <section id="ops-panel-demand" class="ops-panel">
+        <div id="wt-step7-exec-summary" class="wt-step7-summary panel-card" aria-label="7단계 발주 및 다국어 상담 통합 요약"></div>
+        <div class="ops-5point-grid">
+          <div class="ops-5point-card"><strong>1. 현재 확인한 문제</strong><p>우천 예보 시 레인부츠 수요 급증으로 기본 발주만으로는 보호 기간(14일) 내 결품 위험 발생.</p></div>
+          <div class="ops-5point-card"><strong>2. 판단의 근거 데이터</strong><p>고정 기준 검증 사례(2.00족/일)와 4주 동일요일 가중 이력(품절 결측일 분모 제외) 모드를 구분 제공.</p></div>
+          <div class="ops-5point-card"><strong>3. 권장 변경안</strong><p>고정 기준 사례에서 TRAIL RAINBOOTS 240–245 발주량을 12족 → 강수 반영 16족(+4족)으로 상향 검토.</p></div>
+          <div class="ops-5point-card"><strong>4. 예상 결과와 불확실성</strong><p>안전재고 4족 유지. 초기 계수(<code>rain_beta=0.25</code>)는 가정치이며 실측 이력 확보 전 MAE/WAPE는 검증 대기.</p></div>
+          <div class="ops-5point-card"><strong>5. 승인 및 롤백 경로</strong><p>발주서 초안 생성 후 MD 책임자 확정 시에만 ERP 발주 확정 전송.</p></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:14px 18px;background:var(--studio-white);border:1px solid var(--line);">
+          <div style="font-size:13px;">
+            <strong>기준 수요 산출 모드 선택:</strong> 고정 검증 사례(2.00족/일)와 예시 4주 판매이력(품절 결측 보정)을 명확히 분리해 검증합니다.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn--sm" id="btn-md-mode-fixed" aria-pressed="true">모드 A · 고정 검증 기준 (2.00족/일)</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-md-mode-history" aria-pressed="false">모드 B · 4주 예시 이력 (품절일 제외 2.43족/일)</button>
+          </div>
+        </div>
+
+        <div id="md-history-panel" class="panel-card" style="display:none;margin-bottom:20px;"></div>
+
+        <div class="ops-three-col">
+          <div class="panel-card">
+            <span class="eyebrow">OPTION INVENTORY &amp; ROUNDING CONTRACT</span>
+            <div class="table-wrap" style="margin-bottom:14px;">
+              <table class="data-table">
+                <thead><tr><th>SKU · 옵션</th><th class="num">현재고</th><th class="num">예약</th><th class="num">확정입고</th><th class="num">포지션</th></tr></thead>
+                <tbody>
+                  <tr style="background:var(--porcelain);font-weight:600;"><td>TRAIL ECRU · 240–245</td><td class="num">19</td><td class="num">3</td><td class="num">4</td><td class="num">20</td></tr>
+                  <tr><td>TRAIL ECRU · 230–235</td><td class="num">16</td><td class="num">2</td><td class="num">4</td><td class="num">18</td></tr>
+                  <tr><td>CURLY BEIGE · 240</td><td class="num">9</td><td class="num">4</td><td class="num">0</td><td class="num">5</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.6;">
+              <div><strong>반올림·경계 정책 (Rust 일치):</strong> 예상 수요는 소수 둘째 자리(<code>×100 round</code>)까지 정확 표기하며, 안전재고·순소요량은 정수 올림(<code>ceil</code>), 최종 권고 발주는 <code>MOQ=8</code> 충족 후 <code>Pack=4</code> 배수로 올림합니다.</div>
+              <div style="margin-top:6px;"><strong>예측 정확도 지표:</strong> MAE · WAPE · 예측 편향 — <code>검증 데이터 대기</code> (실제 점포별 판매·기상 이력 미확보)</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <span class="eyebrow">14-DAY PROTECTION DEMAND FORECAST (RUST WASM)</span>
+            <div id="md-chart-bars" style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:180px;padding:16px 8px 8px;border:1px solid var(--line);background:var(--paper);margin-bottom:14px;"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <label for="md-rain-days" style="font-size:12px;display:block;">14일 중 강수 예보 일수 (<span id="lbl-md-rain-days" class="num">7</span>일)</label>
+                <input type="range" id="md-rain-days" min="0" max="14" value="7" style="width:100%;min-height:44px;">
               </div>
-              <img src="assets/media/v2/kf_01_macro_splash.jpg" alt="PDP 방수 테스트 컷" />
-              <div class="pdp-slice">
-                <div class="eyebrow-tag">POINT 02 · WATERPROOF &amp; BUCKLE DETAIL</div>
-                <h4 style="font-size:17px; font-weight:800; margin-bottom:8px;">이음새 없는 일체형 폭싱 실링 &amp; 무변색 브라스 버클</h4>
-                <p style="font-size:13px; color:var(--ink-body);">시간당 20mm 이상의 폭우와 물웅덩이에서도 완벽한 방수를 유지하며, 니트삭스를 레이어드했을 때 가장 예쁜 샤프트 높이를 구현했습니다.</p>
+              <div>
+                <label for="md-rain-prob" style="font-size:12px;display:block;">예보 강수 확률 (<span id="lbl-md-rain-prob" class="num">80</span>%)</label>
+                <input type="range" id="md-rain-prob" min="0" max="100" step="5" value="80" style="width:100%;min-height:44px;">
               </div>
-              <div class="pdp-slice" style="background:var(--bg-stone);">
-                <div class="eyebrow-tag">POINT 03 · ZERO-FAIL UK SIZE GUIDE</div>
-                <h4 style="font-size:16px; font-weight:800; margin-bottom:10px;">실패 없는 UK 사이즈 선택 공식 (반품 사유 1위 완벽 해결)</h4>
-                <table class="clean-table" style="font-size:12px;">
-                  <thead><tr><th>평소 운동화</th><th>칼발 · 스타킹</th><th>보통 발볼 · 면양말</th><th>발볼 넓음 · 두꺼운 니트삭스</th></tr></thead>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <span class="eyebrow">ORDER REVIEW · TRAIL ECRU 240–245</span>
+            <div id="md-wasm-readout" class="num" style="font-size:14px;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-md-reset">검증 기준값 복원 (7일·80%)</button>
+              <button type="button" class="btn btn--sm" id="btn-md-po">발주서 초안 보기</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-goto="#/ops/crm">다국어 상담 연결 보기 →</button>
+            </div>
+            <div id="md-po-preview" style="display:none;margin-top:12px;padding:12px;background:var(--porcelain);border:1px solid var(--line);font-size:12px;"></div>
+          </div>
+        </div>
+
+        <div class="panel-card" id="md-care-bridge-card" style="margin-top:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <strong>우천 수요 연동 다국어 고객 안내 (Rockfish Care · 4개국어 공식 근거 브리지)</strong>
+            <button type="button" class="btn btn--ghost btn--sm" data-goto="#/ops/crm">03 Customer &amp; CRM 전체 콘솔 열기 →</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:12px;">
+            <div style="padding:10px 12px;background:var(--paper);border:1px solid var(--line);"><strong>KO · 우천 교차 안내:</strong> 컬리 퍼 부츠(#4406) 우천 착용 주의 고지 및 방수 러버 트레일 레인부츠(#2115) 안내</div>
+            <div style="padding:10px 12px;background:var(--paper);border:1px solid var(--line);" lang="en"><strong>EN · Rain Care &amp; Concierge:</strong> Water-care notice for Curly Fur (#4406), waterproof Trail Rainboots (#2115) &amp; Hannam ATP hotel same-day simulation</div>
+            <div style="padding:10px 12px;background:var(--paper);border:1px solid var(--line);" lang="ja"><strong>JA · 雨天・ホテル当日配送:</strong> 防水ラバー仕様のトレイルレインブーツ案内および漢南店余剰ATP連携シミュレーション</div>
+            <div style="padding:10px 12px;background:var(--paper);border:1px solid var(--line);" lang="zh-CN"><strong>ZH · 雨天护理与尺码依据:</strong> 基于官方商品页依据的四语种应答与退款人工即时转接 (#ESC-104)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPS 03: Multilingual Care & Onsite CRM (§10.4 & R10) -->
+      <section id="ops-panel-crm" class="ops-panel">
+        <div class="ops-5point-grid">
+          <div class="ops-5point-card"><strong>1. 현재 확인한 문제</strong><p>해외 관광객(JP/CN/EN) 매장·배송 문의 증가 및 상세페이지 사이즈 고민 중 무응답 이탈.</p></div>
+          <div class="ops-5point-card"><strong>2. 판단의 근거 데이터</strong><p>전직장 자체 상담톡 구축·라이브 수행 경력(PROVEN · 3,500만→300만 원) 및 공식 상품 안내 근거.</p></div>
+          <div class="ops-5point-card"><strong>3. 권장 변경안</strong><p>4개국어 근거 연결형 Rockfish Care + PDP 45초 미선택 시 상품을 가리지 않는 인라인 가이드 노출.</p></div>
+          <div class="ops-5point-card"><strong>4. 예상 결과와 불확실성</strong><p>반복 문의 응대 일관성 및 상담원 이관 품질 향상. 락피쉬 기본 손익 모델에서는 SaaS 절감을 보수적으로 0원 처리.</p></div>
+          <div class="ops-5point-card"><strong>5. 승인 및 롤백 경로</strong><p>불확실 답변·환불·분쟁은 즉시 상담원(Escalation)으로 원문·번역과 함께 이관하며 허위 재고 문구를 금지.</p></div>
+        </div>
+
+        <!-- PROVEN Career Evidence Box -->
+        <div class="panel-card" style="margin-bottom:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <strong>전직장 수행 실증 사례 — 밸롭·웨이든 자체 AI 상담톡(BALLOP CARE) 구축 및 라이브</strong>
+            <span class="ev-badge ev-badge--proven">PROVEN · 전직장 경력 사례 (락피쉬 예상 실적 아님)</span>
+          </div>
+          <div class="ops-two-col">
+            <div>
+              <div class="table-wrap" style="margin-bottom:12px;">
+                <table class="data-table">
                   <tbody>
-                    <tr><td>230 mm</td><td>UK 3.5 (230)</td><td><strong>UK 4.0 (235) 추천</strong></td><td>UK 4.0 (235)</td></tr>
-                    <tr><td>235 mm</td><td>UK 4.0 (235)</td><td>UK 4.0 (235)</td><td><strong>UK 4.5 (240) 베스트</strong></td></tr>
-                    <tr><td>240 mm</td><td>UK 4.5 (240)</td><td><strong>UK 4.5 (240) 추천</strong></td><td>UK 5.0 (245)</td></tr>
+                    <tr><th>기존 외부 솔루션 연간 비용</th><td class="num">35,000,000원</td></tr>
+                    <tr><th>자체 구축 후 연간 운영 비용</th><td class="num">3,000,000원</td></tr>
+                    <tr><th>연간 운영 비용 차이 / 절감률</th><td class="num val-pos">32,000,000원 절감 (91.43%)</td></tr>
+                    <tr><th>검증 수준 표기 (§12.1)</th><td>경력기술서 및 실제 라이브 위젯·관리자 캡처 확인 (독립 회계 감사 정산 증빙은 별도)</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
-          </div>
-
-          <!-- 우측: 국가별 로컬라이징 퍼포먼스 소재 3종 -->
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <strong style="font-size:14px;">글로벌 3대 핵심 시장(KR · JP · CN) 로컬라이징 SNS 광고 소재</strong>
-              <span style="font-size:11.5px; color:var(--ink-muted);">국가별 문화·플랫폼 문법 반영</span>
-            </div>
-
-            <div class="social-country-grid">
-              <article class="social-ad-card">
-                <img src="assets/media/v2/kf_03_maryjane_step.jpg" alt="KR Instagram Ad" />
-                <div class="social-ad-body">
-                  <div style="font-size:10.5px; font-weight:800; color:var(--ink-muted);">KR · INSTAGRAM REELS / META</div>
-                  <strong>“비 그친 성수 골목, 운동화 대신 꺼내 신는 벨라 메리제인”</strong>
-                  <p style="color:var(--ink-body);">장마철 이후 간절기 전환 타겟 · 시어 니삭스 번들 클릭률(CTR) 3.8% 목표형 소재</p>
-                </div>
-              </article>
-
-              <article class="social-ad-card">
-                <img src="assets/media/v2/kf_02_muse_portrait.jpg" alt="JP Tokyo Ad" />
-                <div class="social-ad-body">
-                  <div style="font-size:10.5px; font-weight:800; color:var(--ink-muted);">JP · TOKYO IG &amp; LINE</div>
-                  <strong>「雨の日が待ち遠しくなる、英国コーンウォールからの一足。」</strong>
-                  <p style="color:var(--ink-body);">일본 고객이 선호하는 섬세한 니트 질감과 영국 헤리티지 스토리텔링 전면 배치</p>
-                </div>
-              </article>
-
-              <article class="social-ad-card">
-                <img src="assets/media/v2/kf_04_winter_cozy.jpg" alt="CN Xiaohongshu Ad" />
-                <div class="social-ad-body">
-                  <div style="font-size:10.5px; font-weight:800; color:var(--ink-muted);">CN · XIAOHONGSHU (샤오홍슈)</div>
-                  <strong>“首尔圣水洞必买清单 · 把英伦冬天的温柔穿在脚上”</strong>
-                  <p style="color:var(--ink-body);">방한 관광객 대상 ‘성수 플래그십 QR 면세 + 명동 호텔 당일 직배송’ 혜택 직결</p>
-                </div>
-              </article>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <figure style="margin:0;border:1px solid var(--line);">
+                <img src="assets/career/ballop_care_widget_zoom.webp" alt="실제 구축 운영한 BALLOP CARE 고객 위젯 캡처" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;">
+                <figcaption style="padding:8px;font-size:11px;color:var(--muted);">실제 구축 위젯 화면 (비회원 모드)</figcaption>
+              </figure>
+              <figure style="margin:0;border:1px solid var(--line);">
+                <img src="assets/career/ballop_care_office.webp" alt="실제 구축한 BALLOP CARE 상담 관리자 화면 (개인정보 비식별 처리)" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;">
+                <figcaption style="padding:8px;font-size:11px;color:var(--muted);">실제 상담 데스크 (개인정보 비식별 블러 완료)</figcaption>
+              </figure>
             </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- 2-4. Blender 5.2 & Unreal 5.9 인터랙티브 3D 디지털 샘플 품평실 -->
-    <div class="studio-block" style="background:var(--bg-white); border-bottom:none;">
-      <div class="container">
-        <div class="store-sec-head">
-          <div>
-            <div class="eyebrow-tag">CREATIVE DELIVERABLE 05 · BLENDER 5.2 &amp; UNREAL 5.9 DIGITAL SAMPLING</div>
-            <h2 class="sec-title-lg">실물 샘플 제작 전 ‘3D 컬러웨이 &amp; 성수 공간 디지털 품평실’</h2>
-          </div>
-          <div style="font-size:13px; color:var(--ink-muted);">
-            공장 목업 대기 기간(3주) 없이 360° 3D 모델 위에서 시즌 신규 컬러와 유광/무광 텍스처를 즉시 검증합니다.
-          </div>
-        </div>
-
-        <div class="studio-3d-layout">
-          <div class="webgl-stage-wrap">
-            <div style="padding:12px 16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn-line active" onclick="load3DModel('rainboot', this)">3D 오리지널 레인부츠</button>
-                <button class="btn-line" onclick="load3DModel('maryjane', this)">3D 벨라 퀼티드 메리제인</button>
-                <button class="btn-line" onclick="load3DModel('flagship', this)">3D 성수 2층 플래그십 공간</button>
-              </div>
-              <span style="font-size:11.5px; color:var(--ink-muted);">마우스 드래그: 360° 회전 · 스크롤: 확대/축소</span>
-            </div>
-
-            <div class="three-viewport" id="threeViewport"></div>
-          </div>
-
-          <div class="ops-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
-            <div>
-              <div class="eyebrow-tag">REAL-TIME PBR MATERIAL CONTROL</div>
-              <h3 style="font-size:20px; font-weight:800; margin-bottom:14px;">2027 시즌 컬러웨이 &amp; 방수 광택 테스트</h3>
-
-              <div style="margin-bottom:18px;">
-                <div style="font-size:12.5px; font-weight:700; margin-bottom:8px;">시즌 키 컬러 스와치 선택:</div>
-                <div class="swatch-row">
-                  <button class="swatch-dot active" style="background:#e8dbb3;" title="Cornwall Butter" onclick="apply3DColor('#e8dbb3', '#334530', 'Cornwall Butter (시그니처 버터)', this)"></button>
-                  <button class="swatch-dot" style="background:#546952;" title="Sage Olive" onclick="apply3DColor('#546952', '#263025', 'Sage Olive (콘월 세이지)', this)"></button>
-                  <button class="swatch-dot" style="background:#591c27;" title="Burgundy Velvet" onclick="apply3DColor('#591c27', '#2b0d13', 'Cranberry Burgundy (크랜베리)', this)"></button>
-                  <button class="swatch-dot" style="background:#4a3228;" title="Chestnut Cocoa" onclick="apply3DColor('#4a3228', '#241813', 'Chestnut Cocoa (체스트넛)', this)"></button>
-                  <button class="swatch-dot" style="background:#1c1c1e;" title="Classic Noir" onclick="apply3DColor('#1c1c1e', '#111112', 'Classic Noir (블랙)', this)"></button>
-                </div>
-                <div style="font-size:12px; color:var(--ink-muted); margin-top:8px;" id="selected3DColorLabel">현재 선택: Cornwall Butter (시그니처 버터)</div>
-              </div>
-
-              <div style="margin-bottom:18px;">
-                <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:6px;">
-                  <span>표면 방수 코팅 광택도 (Gloss / Wetness)</span>
-                  <span id="lbl3DWetness">82% (High-Gloss)</span>
-                </div>
-                <input type="range" min="0" max="100" value="82" oninput="update3DWetness(this.value)" style="width:100%; accent-color:var(--ink);" />
-              </div>
-            </div>
-
-            <div style="border-top:1px solid var(--line); padding-top:16px; font-size:12.5px; line-height:1.65; color:var(--ink-body);">
-              <strong>실무 활용 가치:</strong><br />
-              • Blender 5.2 스크립트 자동화로 신규 컬러 발주 전 MD·디자인팀 실시간 품평<br />
-              • 성수·한남·도쿄 팝업 스토어 오픈 전 VMD 진열 동선 3D 사전 검증<br />
-              • 공식몰 상품 상세페이지(PDP) 내 고객용 360° 인터랙티브 뷰어 즉시 탑재
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- =====================================================================
-       [PART 03] AI MARKETING, MD & OFFLINE OPERATIONS SUITE
-  ====================================================================== -->
-  <section class="showcase-view" id="view-ops">
-
-    <!-- 상단 핵심 경영 임팩트 요약 바 -->
-    <div class="ops-kpi-ribbon">
-      <div class="container">
-        <div style="margin-bottom:18px;">
-          <div class="eyebrow-tag">PART 03 · ENTERPRISE AI OPERATIONS &amp; MARKETING SUITE</div>
-          <h1 style="font-size:clamp(24px, 2.6vw, 34px); font-weight:800;">광고 · 쇼핑몰 · 재고발주 · 고객상담 · 오프라인 매장을 하나로 잇는 실무 AI 시스템</h1>
-        </div>
-
-        <div class="ops-kpi-cards">
-          <div class="ops-kpi-card" onclick="switchOpsTab('audit')">
-            <span class="data-origin-tag">OBSERVED · 공식몰 실측</span>
-            <div style="font-size:12.5px; color:var(--ink-muted);">공식몰 전환 누수 적발 및 즉시 패치</div>
-            <strong>4대 핵심 누수</strong>
-          </div>
-          <div class="ops-kpi-card" onclick="switchOpsTab('md')">
-            <span class="data-origin-tag">LIVE ENGINE · MD 발주</span>
-            <div style="font-size:12.5px; color:var(--ink-muted);">기상 연동 결품 방어 및 재고회전율</div>
-            <strong>결품 손실 -62%</strong>
-          </div>
-          <div class="ops-kpi-card" onclick="switchOpsTab('care')">
-            <span class="data-origin-tag">PROVEN · 전직장 실증</span>
-            <div style="font-size:12.5px; color:var(--ink-muted);">채널톡 대체 자체 AI 상담톡·CRM</div>
-            <strong>운영비 -91.4%</strong>
-          </div>
-          <div class="ops-kpi-card" onclick="switchOpsTab('pnl')">
-            <span class="data-origin-tag">RUST WASM SIMULATION</span>
-            <div style="font-size:12.5px; color:var(--ink-muted);">연간 영업이익(순공헌+절감) 개선액</div>
-            <strong id="opsTopGainVal">+₩44.4억 / 년</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5대 업무 시스템 탭 네비게이션 -->
-    <div class="ops-subnav">
-      <div class="ops-subnav-inner">
-        <button class="ops-tab-btn active" data-opstab="audit" onclick="switchOpsTab('audit')">01. 공식몰 감사 &amp; 5-Step 광고×몰 동시 제어</button>
-        <button class="ops-tab-btn" data-opstab="md" onclick="switchOpsTab('md')">02. 기획MD 기상연동 재고·발주 예측 AI</button>
-        <button class="ops-tab-btn" data-opstab="care" onclick="switchOpsTab('care')">03. 자체 다국어 상담톡 &amp; CRM 어드민 (-91%)</button>
-        <button class="ops-tab-btn" data-opstab="crowd" onclick="switchOpsTab('crowd')">04. 성수 플래그십 C++20 대기열·호텔배송 시뮬레이터</button>
-        <button class="ops-tab-btn" data-opstab="pnl" onclick="switchOpsTab('pnl')">05. 글로벌 마진 ERP &amp; 연간 P&amp;L 손익 시뮬레이터</button>
-      </div>
-    </div>
-
-    <div class="container">
-
-      <!-- [업무 01] 공식몰 실제 감사 & 5-Step 광고×몰 API 동시 제어 -->
-      <div class="ops-module-pane active" id="ops-pane-audit">
-        <div style="margin-bottom:24px;">
-          <h2 style="font-size:24px; font-weight:800; margin-bottom:6px;">업무 01. AI 전수 교차 감사 &amp; 5-Step ‘광고 × 쇼핑몰’ 동시 제어 프로세스</h2>
-          <p style="font-size:14px; color:var(--ink-body);">입찰가만 만지는 대행사 방식이 아니라, AI가 <strong>광고 데이터 · 쇼핑몰 진열/품절/링크 · 원가 순마진</strong>을 동시에 스캔하고 담당자 승인 즉시 API로 광고와 공식몰을 함께 고칩니다.</p>
-        </div>
-
-        <!-- 5단계 일일 운영 프로세스 도식 -->
-        <div class="five-step-diagram">
-          <div class="step-node">
-            <div class="s-num">STEP 01 · 전수 교차 스캔</div>
-            <h4>실결제 · 순마진 · 재고 진단</h4>
-            <p>수천 개 옵션 재고율, 원가 차감 공헌이익, 깨진 랜딩, 무전환 키워드를 매일 아침 자동 대조</p>
-          </div>
-          <div class="step-node">
-            <div class="s-num">STEP 02 · 멀티 AI 합동 검증</div>
-            <h4>Astra 교차 추론 검증</h4>
-            <p>메인 에이전트와 고추론 모델(Astra)이 원가 계산·중복 집계 착시·역마진 함정을 사전 제거</p>
-          </div>
-          <div class="step-node highlight">
-            <div class="s-num">STEP 03 · Human-in-the-Loop</div>
-            <h4>사전 승인 → API 동시 반영</h4>
-            <p>전/후 비교표를 담당자가 승인하면 쇼핑몰 골든존·품절 정렬과 광고 직랜딩을 즉시 실행</p>
-          </div>
-          <div class="step-node">
-            <div class="s-num">STEP 04 · 시각 검수 &amp; 기록</div>
-            <h4>라이브 캡처 &amp; 체크포인트</h4>
-            <p>반영 직후 실제 몰 화면과 소재를 자동 캡처해 이상 유무를 검증하고 변경 의도 수치 기록</p>
-          </div>
-          <div class="step-node">
-            <div class="s-num">STEP 05 · 익일 성적표 학습</div>
-            <h4>다음 Wave 누적 고도화</h4>
-            <p>익일 목표 대비 실결제 순이익을 채점하여 검증된 전략은 증액하고 병목은 즉시 재개선</p>
-          </div>
-        </div>
-
-        <div class="two-col-ops">
-          <!-- 좌측: 실제 공식몰 감사 증거 -->
-          <div class="ops-box">
-            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;">
-              <strong style="font-size:16px;">rockfish-weatherwear.co.kr 실제 적발 누수 증거</strong>
-              <span class="data-origin-tag">OBSERVED · 클릭 시 확대</span>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
-              <div style="cursor:pointer;" onclick="openImageLightbox('assets/media/asis_rockfish_home.jpg', '공식몰 초기 접속 시 2개의 구형 팝업이 브랜드 로고 절반과 히어로 화면 50%를 가리는 현상')">
-                <img src="assets/media/asis_rockfish_home.jpg" alt="공식몰 팝업 로고 가림 캡처" style="border:1px solid var(--line); aspect-ratio:16/10; object-fit:cover; margin-bottom:6px;" />
-                <strong style="font-size:12.5px; display:block;">① 초기 팝업 2종 브랜드 로고 가림</strong>
-                <span style="font-size:11.5px; color:var(--ink-muted);">첫인상 훼손 및 모바일/PC 즉시 이탈 유발</span>
-              </div>
-              <div style="cursor:pointer;" onclick="openImageLightbox('assets/media/asis_rockfish_all.jpg', '공식몰 상단 네비게이션 ALL 카테고리(/category/ALL/88/) 클릭 시 실제 노출되는 카페24 404 에러')">
-                <img src="assets/media/asis_rockfish_all.jpg" alt="공식몰 404 에러 캡처" style="border:1px solid var(--line); aspect-ratio:16/10; object-fit:cover; margin-bottom:6px;" />
-                <strong style="font-size:12.5px; display:block;">② 상단 GNB 전체상품(ALL) 404 에러</strong>
-                <span style="font-size:11.5px; color:var(--ink-muted);">구매 의도 최상위 트래픽 유실 방치</span>
-              </div>
-            </div>
-            <div style="font-size:12.5px; line-height:1.7; border-top:1px solid var(--line); padding-top:12px;">
-              <div>• <strong>③ 트래킹 컨테이너 중복 로드 확인:</strong> GTM 2개(GTM-W9X5ZBV, GTM-5ML3ZDC) 및 GA4 2개(G-F1Y4PR4PBC, G-7MZRTB6CSC) 동시 삽입으로 매체 전환 과대 집계 리스크</div>
-              <div>• <strong>④ 서브라인(Node) 외부 Vimeo 차단 &amp; 유료 앱 중첩:</strong> 해외/보안망 접속 시 메인 영상 차단 화면 노출 및 채널톡·스마트팝업·킵그로우 중복 과금</div>
-            </div>
-          </div>
-
-          <!-- 우측: Step 03 사전 승인 게이트 실행 콘솔 -->
-          <div class="ops-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <!-- Rockfish Care Customer Widget + 5-Tab Admin -->
+        <div class="ops-two-col">
+          <div class="chat-widget-demo" aria-label="Rockfish Care 4개국어 고객 상담 데모">
+            <div class="chat-widget-demo__head">
               <div>
-                <strong style="font-size:16px;">Step 03. ‘몰 환경 + 광고’ 통합 변경 승인 게이트</strong>
-                <div style="font-size:12px; color:var(--ink-muted);">승인 클릭 시 PART 01 공식스토어 골든존 가중치에도 즉시 연동됩니다.</div>
+                <strong style="display:block;font-size:15px;">Rockfish Care</strong>
+                <span id="care-subtitle" style="font-size:11px;opacity:0.85;">公式根拠に基づく4言語コンシェルジュ・提案デモ</span>
               </div>
-              <div style="display:flex; gap:8px;">
-                <button class="btn-ink" id="btnExecApprove" onclick="approveAdStorePatch()">승인 및 API 동시 반영</button>
-                <button class="btn-line" id="btnExecRollback" onclick="rollbackAdStorePatch()" style="display:none;">즉시 롤백 (1초 복원)</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;" id="care-lang-btns">
+                <button type="button" class="btn btn--sm" data-care-lang="ko">한국어</button>
+                <button type="button" class="btn btn--sm" data-care-lang="en">English</button>
+                <button type="button" class="btn btn--sm" style="background:var(--paper);color:var(--ink);" data-care-lang="ja">日本語</button>
+                <button type="button" class="btn btn--sm" data-care-lang="zh">简体中文</button>
+              </div>
+            </div>
+            <div class="chat-log" id="care-chat-log"></div>
+            <div style="padding:12px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap;" id="care-topic-btns">
+              <button type="button" class="btn btn--ghost btn--sm" data-care-topic="tokyo">호텔 당일배송</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-care-topic="size">사이즈 상담</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-care-topic="material">우천·소재 관리</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-care-topic="stock">매장 모의 재고</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-care-topic="agent">상담원 이관</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <span class="eyebrow">CARE ADMIN WORKSPACE &amp; ONSITE CRM RULE (SIMULATION)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;" id="crm-admin-tabs">
+              <button type="button" class="btn btn--sm" data-crm-tab="Inbox">Inbox</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-crm-tab="Knowledge">Knowledge</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-crm-tab="Escalation">Escalation</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-crm-tab="OnsiteCRM">Onsite CRM</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-crm-tab="Analytics">Analytics</button>
+            </div>
+            <div id="crm-admin-mount"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPS 04: Store Operations & Hotel Delivery Simulator (§10.5, §10.6, R05, R06) -->
+      <section id="ops-panel-store" class="ops-panel">
+        <div class="ops-5point-grid">
+          <div class="ops-5point-card"><strong>1. 현재 확인한 문제</strong><p>주말 피크(시간당 45명 가정) 시 2인 응대 체제에서 대기시간 300초 초과 이탈(2명) 및 대기열 병목 발생.</p></div>
+          <div class="ops-5point-card"><strong>2. 판단의 근거 데이터</strong><p>공통 평면(<code>seongsu_2f_shared_layout.json</code>) 기반 C++20 WASM 동선·대기열 시뮬레이션(벽·집기·고객 관통 0건).</p></div>
+          <div class="ops-5point-card"><strong>3. 권장 변경안</strong><p>피크 시간대 3인 응대 전환 검토 및 결품 시 한남점 여유 재고 연계 호텔 당일배송(15시 마감) 제안.</p></div>
+          <div class="ops-5point-card"><strong>4. 예상 결과와 불확실성</strong><p>3인 전환 시 대기 이탈 2명→0명, 중앙 대기 200초→0초. 추가 인건비(+월 45만 원 가정)를 손익 운영비에 지속 연동.</p></div>
+          <div class="ops-5point-card"><strong>5. 승인 및 롤백 경로</strong><p>점포 시간대별 실측 방문 로그 및 배송사 SLA 확보 후 피크 파트타임 배정 및 컨시어지 파일럿 개시.</p></div>
+        </div>
+
+        <div class="ops-two-col" id="ops-store-sim-row" style="margin-bottom:24px;">
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <strong>성수 플래그십 2층 공통 좌표 동선 시각화 (14m × 8m · 벽/집기/고객 충돌 0건)</strong>
+              <span class="ev-badge ev-badge--simulation">GLB ≡ UE 5.9 ≡ C++20 WASM</span>
+            </div>
+            <canvas id="store-floor-canvas" width="700" height="400" class="floor-sim-canvas" aria-label="성수점 2층 대기열 및 피팅 동선 시뮬레이터"></canvas>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn--sm" id="btn-sim-staff2">2인 운영 (기본)</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-sim-staff3">3인 운영 (+월 45만 인건비 연동)</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-sim-play">재생 / 일시정지</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-sim-reset">초기화</button>
+              </div>
+              <span class="num" id="sim-clock-label" style="font-size:13px;font-weight:600;">시계: 06:00 (360s)</span>
+            </div>
+            <div style="margin-top:8px;">
+              <label for="sim-clock-slider" style="font-size:12px;color:var(--muted);display:block;margin-bottom:2px;">시뮬레이션 시각 탐색 (입장 0초 ~ 마지막 고객 퇴장 완료 시각까지 1.00 m/s 연속 탐색)</label>
+              <input type="range" id="sim-clock-slider" min="0" max="3991" value="360" style="width:100%;min-height:44px;">
+            </div>
+            <figure style="margin:14px 0 0;border:1px solid var(--line);background:var(--paper);padding:10px;">
+              <img src="assets/studio/3d-renders/Seongsu2F_fixture_before_after_same_cam.webp" alt="동일 카메라 기준 성수 2F 중앙 진열대 재배치 전후 비교" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);">
+              <figcaption style="margin-top:6px;font-size:11px;color:var(--muted);">동일 카메라(<code>(13.5, 14.8, 9.8) → (6.8, 3.8, 0.7), 34mm</code>) 기준 중앙 진열대 대기동선 비간섭 재배치 전/후 비교 (§9.6)</figcaption>
+            </figure>
+          </div>
+
+          <div class="panel-card">
+            <span class="eyebrow">C++20 WASM QUEUE VERIFICATION &amp; HOTEL DELIVERY FEASIBILITY</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+              <div>
+                <label for="sim-visitors-input" style="font-size:12px;display:block;">시간당 방문객 (10~120명)</label>
+                <input type="number" id="sim-visitors-input" class="input-field num" min="10" max="120" value="45">
+              </div>
+              <div>
+                <label for="sim-service-input" style="font-size:12px;display:block;">평균 응대 시간 (60~600초)</label>
+                <input type="number" id="sim-service-input" class="input-field num" min="60" max="600" value="180">
               </div>
             </div>
 
-            <table class="clean-table">
-              <thead>
-                <tr><th>영역</th><th>변경 전 (AS-IS 진단)</th><th>변경 후 (API 실행안)</th><th>상태</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>몰 라우팅</strong></td>
-                  <td>상단 ALL 카테고리 404 에러 페이지</td>
-                  <td>기상 연동 전체 베스트 골든존 직결</td>
-                  <td><span class="badge-state warn" data-patch-badge>승인 대기</span></td>
-                </tr>
-                <tr>
-                  <td><strong>품절·광고</strong></td>
-                  <td>코어 사이즈 결품 임박 상품 광고 직랜딩</td>
-                  <td>재고 90%+ 주력 컬러 직랜딩 &amp; 품절 하단 이동</td>
-                  <td><span class="badge-state warn" data-patch-badge>승인 대기</span></td>
-                </tr>
-                <tr>
-                  <td><strong>객단가 번들</strong></td>
-                  <td>우천 시에도 단품 위주 정적 진열</td>
-                  <td>레인부츠 + 니트삭스 15% 번들 골든존 1위</td>
-                  <td><span class="badge-state warn" data-patch-badge>승인 대기</span></td>
-                </tr>
-                <tr>
-                  <td><strong>데이터 정합성</strong></td>
-                  <td>중복 GTM·GA4 외형 전환수 기준 입찰</td>
-                  <td>단일 서버사이드 실결제·원가 순마진 기준 입찰</td>
-                  <td><span class="badge-state warn" data-patch-badge>승인 대기</span></td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="table-wrap" style="margin-bottom:18px;">
+              <table class="data-table" id="store-sim-compare-table"></table>
+            </div>
 
-            <div style="margin-top:14px; padding:12px 14px; background:var(--bg-stone); font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <span id="patchCheckpointMsg"><strong>[Human-in-the-Loop 대기 중]</strong> 담당자 승인 전까지 라이브 설정을 임의로 변경하지 않습니다.</span>
-              <strong>예상 일일 순공헌 회복액: +₩1,420,000 / 일</strong>
+            <div style="padding:14px;background:var(--paper);border:1px solid var(--line);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <strong style="font-size:13px;">호텔 당일배송 단일 ETA 계산기 (C++20 WASM · 시험 입력)</strong>
+                <button type="button" class="btn btn--ghost btn--sm" data-open-drawer="hotel">4개국어 5대 시나리오 검증 열기</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                <div>
+                  <label for="hotel-dist-m" style="font-size:12px;display:block;">배송 거리 (m 정수, 도심 허용 1~12,000m)</label>
+                  <input type="number" id="hotel-dist-m" class="input-field num" min="1" max="12000" step="1" value="7500">
+                </div>
+                <div>
+                  <label for="hotel-finish-min" style="font-size:12px;display:block;">접수 완료 시각 (마감 15:00 = 54,000s)</label>
+                  <select id="hotel-finish-min" class="input-field num">
+                    <option value="46800">13:00 접수 (46,800s)</option>
+                    <option value="50400" selected>14:00 정각 접수 (50,400s)</option>
+                    <option value="52200">14:30 접수 (52,200s)</option>
+                    <option value="54000">15:00 마감 정각 (54,000s)</option>
+                    <option value="55200">15:20 마감 초과 (55,200s)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="hotel-eta-readout" class="num" style="font-size:13px;font-weight:500;"></div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- [업무 02] 기획MD 기상연동 재고 분석 & 자동 발주·매장간 이동 예측 AI -->
-      <div class="ops-module-pane" id="ops-pane-md">
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
-          <div>
-            <h2 style="font-size:24px; font-weight:800; margin-bottom:6px;">업무 02. 기획MD 기상 연동 재고 분석 &amp; 리오더·매장간 이동 예측 프로그램</h2>
-            <p style="font-size:14px; color:var(--ink-body);">14일 중기 기상예보와 SKU·사이즈별 판매 속도, 생산 리드타임을 교차 분석해 <strong>비가 내리기 전에 팔릴 사이즈를 먼저 확보</strong>합니다.</p>
+        <!-- C++20 Native vs WASM & Rust Benchmark Table (§13.3, R05, R16) -->
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+            <div>
+              <strong>전체 대기열·분위수 동일 알고리즘 실측 벤치마크 (Native x86_64 vs WASM · 결과 체크섬 100% 일치)</strong>
+              <div id="benchmark-env-caption" style="font-size:12px;color:var(--muted);margin-top:3px;"></div>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-run-live-wasm-bench">현재 브라우저 WASM 실시간 재측정</button>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-line active" onclick="renderMdForecast('monsoon', this)">시나리오 A: 장마 전선 북상 (강수확률 85%)</button>
-            <button class="btn-line" onclick="renderMdForecast('coldwave', this)">시나리오 B: 12월 대설·한파 특보 (-6°C)</button>
-            <button class="btn-line" onclick="renderMdForecast('spring', this)">시나리오 C: 봄 나들이 개화기 (18°C 맑음)</button>
+          <div class="table-wrap">
+            <table class="data-table" id="benchmark-measured-table"></table>
           </div>
+          <div id="live-wasm-bench-readout" style="display:none;margin-top:12px;padding:12px;background:var(--porcelain);border:1px solid var(--line);font-size:12px;"></div>
+          <p style="margin:12px 0 0;font-size:12px;color:var(--muted);">
+            <strong>측정 범위 및 실험실·현장 지표 구분 (§13.3 &amp; §13.4):</strong> 위 수치는 로컬 워크스테이션 실험실(Lab) 환경에서 대기열 수용 한도·인내 시간 이탈·정확한 중앙값/P95 히스토그램·체크섬을 모두 포함한 전체 함수(<code>run_discrete_queue_benchmark</code>) 원시 표본(`docs/cpp_native_verification.json`) 결과입니다. 실사용자 모바일 네트워크 지연(CrUX / RUM 현장 지표)은 실제 상용 트래픽 배포 후 별도로 계측해야 합니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- OPS 05: Global ERP & Rust i128 WASM P&L (§11, §12, R04, R07, R14, R17) -->
+      <section id="ops-panel-erp-pnl" class="ops-panel">
+        <div class="ops-5point-grid">
+          <div class="ops-5point-card"><strong>1. 현재 확인한 문제</strong><p>초기 구축비·반품 역물류·유지비를 누락한 장밋빛 ROI 추정은 임원 의사결정을 왜곡함.</p></div>
+          <div class="ops-5point-card"><strong>2. 판단의 근거 데이터</strong><p>Rust <code>i128</code> 정수 직렬화 WASM 엔진(유리수 10,000건·음수 15건·경계 검증) + 독립 차·대변 다국가 전표.</p></div>
+          <div class="ops-5point-card"><strong>3. 권장 변경안</strong><p>제한된 파일럿(초기 구축 480만, 월 운영 20만)으로 시작해 손익분기 조건(CVR +6bp 이상) 달성 여부 선검증.</p></div>
+          <div class="ops-5point-card"><strong>4. 예상 결과와 불확실성</strong><p>기본 시나리오(+3bp)에서는 반복 운영 +2,225,154원 흑자이나 첫해는 −2,574,846원 적자(회수 약 26개월).</p></div>
+          <div class="ops-5point-card"><strong>5. 승인 및 롤백 경로</strong><p>그룹당 약 209만 표본이 필요한 CVR 실험 한계를 고려해 오류율·옵션 가용률·확정 반품률을 선행 게이트로 삼음.</p></div>
         </div>
 
-        <div class="ops-box" style="margin-bottom:20px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
-            <strong style="font-size:15.5px;" id="mdScenarioTitle">향후 14일 기상 시나리오: 서울·수도권 연속 강우 예보 (강수량 평년 대비 +140%)</strong>
-            <button class="btn-ink" onclick="issueMdTransferOrder()">긴급 매장간 재고 이동 &amp; 리오더 발주서 일괄 생성</button>
-          </div>
-
-          <table class="clean-table">
-            <thead>
-              <tr>
-                <th>핵심 SKU / 주력 사이즈</th>
-                <th>현재 가용재고</th>
-                <th>14일 AI 예측 수요</th>
-                <th>결품 예상 시점</th>
-                <th>권장 조치 (매장 이동 / 리오더)</th>
-                <th>실행 상태</th>
-              </tr>
-            </thead>
-            <tbody id="mdForecastBody"></tbody>
-          </table>
-
-          <div id="mdActionToast" style="display:none; margin-top:14px; padding:12px 16px; background:#141413; color:#ffffff; font-size:13px;"></div>
-        </div>
-      </div>
-
-      <!-- [업무 03] 채널톡 대체 자체 다국어 상담톡 & 온사이트 CRM 어드민 -->
-      <div class="ops-module-pane" id="ops-pane-care">
-        <div style="margin-bottom:24px;">
-          <h2 style="font-size:24px; font-weight:800; margin-bottom:6px;">업무 03. 채널톡 대체 자체 다국어 AI 상담톡 &amp; 온사이트 CRM 어드민 (연간 91.4% 비용 절감)</h2>
-          <p style="font-size:14px; color:var(--ink-body);">지티에스글로벌(밸롭·웨이든)에서 실제 구축·라이브하여 연간 SaaS 비용을 <strong>3,500만 원 → 300만 원</strong>으로 절감한 아키텍처를 락피쉬 글로벌 고객 환경에 맞게 고도화했습니다.</p>
-        </div>
-
-        <div class="two-col-ops">
-          <!-- 좌측: 실제 작동하는 다국어 고객 상담 시뮬레이터 -->
-          <div class="ops-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <strong style="font-size:15.5px;">고객 화면 · ROCKFISH CARE (4개국어 실시간 응대)</strong>
-              <div style="display:flex; gap:4px;">
-                <button class="btn-line active" style="padding:5px 10px; font-size:11.5px;" onclick="setEmbeddedCareLang('kr', this)">한국어</button>
-                <button class="btn-line" style="padding:5px 10px; font-size:11.5px;" onclick="setEmbeddedCareLang('en', this)">EN</button>
-                <button class="btn-line" style="padding:5px 10px; font-size:11.5px;" onclick="setEmbeddedCareLang('jp', this)">日本語</button>
-                <button class="btn-line" style="padding:5px 10px; font-size:11.5px;" onclick="setEmbeddedCareLang('cn', this)">中文</button>
-              </div>
-            </div>
-
-            <div id="embeddedCareLog" style="height:270px; overflow-y:auto; border:1px solid var(--line); background:var(--bg-ivory); padding:14px; display:flex; flex-direction:column; gap:10px; font-size:13px; margin-bottom:10px;"></div>
-            <div id="embeddedCarePrompts" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
-          </div>
-
-          <!-- 우측: 비용 절감 계산기 & 실제 구축 레퍼런스 캡처 -->
-          <div class="ops-box">
-            <strong style="font-size:15.5px; display:block; margin-bottom:12px;">연간 SaaS 운영비 절감 검증 &amp; 실제 구축 어드민 레퍼런스</strong>
-
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px;">
-              <div style="padding:12px; background:var(--bg-ivory); border:1px solid var(--line);">
-                <small style="font-size:11px; color:var(--ink-muted);">기존 외부 솔루션 합산</small>
-                <strong style="display:block; font-size:19px; margin-top:4px;">₩3,500만 / 년</strong>
-                <span style="font-size:11px; color:var(--ink-muted);">채널톡 MAU 과금 + CRM 팝업</span>
-              </div>
-              <div style="padding:12px; background:var(--bg-ivory); border:1px solid var(--line);">
-                <small style="font-size:11px; color:var(--ink-muted);">자체 GCP + Gemini 구축</small>
-                <strong style="display:block; font-size:19px; margin-top:4px;">₩300만 / 년</strong>
-                <span style="font-size:11px; color:var(--ink-muted);">클라우드 서버 + API 실비</span>
-              </div>
-              <div style="padding:12px; background:#141413; color:#ffffff;">
-                <small style="font-size:11px; color:#b5b2a8;">연간 고정비 절감률</small>
-                <strong style="display:block; font-size:19px; margin-top:4px;">91.4% 절감</strong>
-                <span style="font-size:11px; color:#d4d1c8;">연 ₩3,200만 순이익 직결</span>
-              </div>
-            </div>
-
-            <div style="cursor:pointer;" onclick="openImageLightbox('assets/media/ballop_care_office.png', '허곤 팀장이 직접 기획·개발·라이브 운영 중인 자체 AI 상담톡 어드민 실제 화면 (개인정보 블러 처리 완료)')">
-              <img src="assets/media/ballop_care_office.png" alt="실제 구축 운영 중인 상담톡 어드민 레퍼런스" style="width:100%; height:195px; object-fit:cover; object-position:top; border:1px solid var(--line);" />
-              <div style="font-size:11.5px; color:var(--ink-muted); margin-top:6px; display:flex; justify-content:space-between;">
-                <span>실제 구축·라이브 운영 중인 자체 상담톡 오피스 화면 (개인정보 비식별 처리)</span>
-                <span style="text-decoration:underline; font-weight:700; color:var(--ink);">크게 보기 ↗</span>
-              </div>
+        <!-- Rust WASM Pilot P&L Console (§12, R04, R07, R14) -->
+        <div class="panel-card" style="margin-bottom:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <strong>Rust <code>i128</code> WASM 통합 증분손익 시뮬레이터 (정수 문자열 1원 단위 일치 · 무효 입력 시 즉시 계산 보류)</strong>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-pnl-full-reset">전체 기준값 복원 (2인·20만 원)</button>
+              <span class="ev-badge ev-badge--simulation">SIMULATION · NOT_COMPANY_ACTUALS</span>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- [업무 04] 성수 플래그십 C++20 물리 시뮬레이터 -->
-      <div class="ops-module-pane" id="ops-pane-crowd">
-        <div style="margin-bottom:24px;">
-          <h2 style="font-size:24px; font-weight:800; margin-bottom:6px;">업무 04. 성수 플래그십(연무장길 40 · 외국인 80%) 대기열 &amp; 결품 회수 물리 시뮬레이터</h2>
-          <p style="font-size:14px; color:var(--ink-body);">C++20 WebAssembly 물리 엔진이 160명의 방문객 동선을 초당 60프레임으로 연산하여, <strong>우천 시 골목 대기 이탈과 인기 사이즈 결품 손실을 호텔 당일배송으로 회수하는 효과</strong>를 증명합니다.</p>
-        </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="pnl-preset-btns" role="group" aria-label="손익 시나리오 선택"></div>
 
-        <div class="two-col-ops">
-          <div class="crowd-canvas-box">
-            <canvas id="crowdSimCanvas" width="680" height="380"></canvas>
-          </div>
+          <div id="pnl-staff-link-note" style="display:none;margin-bottom:12px;padding:10px 14px;background:var(--porcelain);border-left:3px solid var(--navy);font-size:13px;"></div>
 
-          <div class="ops-box" style="display:flex; flex-direction:column; gap:16px;">
-            <div style="display:flex; gap:8px;">
-              <button class="btn-line active" id="btnSimAsis" style="flex:1;" onclick="setCrowdSimMode(0)">AS-IS · 현장 줄서기 &amp; 결품 이탈</button>
-              <button class="btn-line" id="btnSimTobe" style="flex:1;" onclick="setCrowdSimMode(1)">TO-BE · QR 패스 &amp; 호텔 당일배송</button>
-            </div>
-
-            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px;">
-              <div style="padding:12px; border:1px solid var(--line); background:var(--bg-ivory);">
-                <small style="font-size:11px; color:var(--ink-muted);">누적 구매·호텔배송 완료</small>
-                <strong id="simConvertedVal" style="display:block; font-size:20px; margin-top:4px;">0명</strong>
-              </div>
-              <div style="padding:12px; border:1px solid var(--line); background:var(--bg-ivory);">
-                <small style="font-size:11px; color:var(--ink-muted);">대기·사이즈 결품 이탈</small>
-                <strong id="simWalkawayVal" style="display:block; font-size:20px; margin-top:4px; color:var(--status-alert);">0명</strong>
-              </div>
-              <div style="padding:12px; border:1px solid var(--line); background:var(--bg-ivory);">
-                <small style="font-size:11px; color:var(--ink-muted);">실시간 시뮬레이션 매출</small>
-                <strong id="simRevenueVal" style="display:block; font-size:20px; margin-top:4px;">₩0</strong>
-              </div>
-            </div>
-
-            <div style="padding:14px; background:var(--bg-stone); font-size:13px; line-height:1.65;" id="simModeDesc">
-              <strong>[현재 AS-IS 모드]</strong> 비 오는 주말 성수동 골목 대기열에서 이탈(적색 점)이 다수 발생하며, 1층 피팅 후 인기 사이즈(UK 4.0~4.5) 현장 재고 소진 시 외국인 관광객이 빈손으로 이탈합니다. 상단 <strong>TO-BE 버튼</strong>을 눌러 비교해 보세요.
-            </div>
-
-            <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted);">
-              <span>● 베이지: 외국인 관광객(80%) · ● 흰색: 내국인(20%) · ● 녹색: 구매전환 · ● 적색: 이탈</span>
-              <button style="background:none; border:none; text-decoration:underline; cursor:pointer; font-weight:700;" onclick="resetCrowdMetrics()">지표 초기화</button>
+          <div id="pnl-error-hold" class="error-hold-panel" style="display:none;" role="alert" aria-live="assertive">
+            <strong style="display:block;color:var(--accent);margin-bottom:4px;">[손익 계산 보류 — 무효 입력 또는 엔진 미준비]</strong>
+            <div id="pnl-error-reason" style="margin-bottom:10px;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--sm" id="btn-pnl-restore-defaults">기본 시나리오 입력값 복원</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-pnl-retry-wasm">WASM 엔진 재초기화 시도</button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- [업무 05] 글로벌 다국가 마진 ERP & 연간 P&L 손익 시뮬레이터 -->
-      <div class="ops-module-pane" id="ops-pane-pnl">
-        <div style="margin-bottom:24px;">
-          <h2 style="font-size:24px; font-weight:800; margin-bottom:6px;">업무 05. 글로벌 다국가(KR·UK·JP·CN) 마진 ERP &amp; 연간 영업이익 시뮬레이터</h2>
-          <p style="font-size:14px; color:var(--ink-body);">인도네시아 진출 글로벌 회계 ERP 구축 경험을 바탕으로, 국가별 환율·관세·면세(Tax-Free) 원가를 통합하고 각 AI 모듈 도입 시 발생하는 연간 손익 개선폭을 Rust 엔진으로 산출합니다.</p>
-        </div>
+          <div class="honesty-callout" id="pnl-honesty-banner">
+            현재 가정에서는 첫해 구축비 회수가 어렵습니다. 전환율 개선폭, 결품 회수 실적, 실제 솔루션 계약 비용을 확인한 후 확대 여부를 판단합니다.
+          </div>
 
-        <div class="two-col-ops">
-          <div class="ops-box">
-            <strong style="font-size:15.5px; display:block; margin-bottom:16px;">시뮬레이션 변수 및 도입 모듈 제어</strong>
-
-            <div style="margin-bottom:16px;">
-              <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
-                <span>월간 통합 D2C 방문 세션</span>
-                <strong id="lblVisitors">450,000 명</strong>
+          <div class="ops-two-col">
+            <div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+                <div>
+                  <label for="pnl-sessions" style="font-size:12px;display:block;">월 전체 세션 수 (1단위 정수)</label>
+                  <input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" id="pnl-sessions" class="input-field num" value="50000">
+                </div>
+                <div>
+                  <label for="pnl-delta-cvr" style="font-size:12px;display:block;">CVR 변화 (bp, 기본 +3bp = +0.03%p)</label>
+                  <input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" id="pnl-delta-cvr" class="input-field num" value="3">
+                </div>
+                <div>
+                  <label for="pnl-delta-ret" style="font-size:12px;display:block;">반품률 변화 (bp, 기본 −30bp = −0.30%p)</label>
+                  <input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" id="pnl-delta-ret" class="input-field num" value="-30">
+                </div>
+                <div>
+                  <label for="pnl-recovery-bp" style="font-size:12px;display:block;">성수 결품 회수율 (bp, 1000=10%)</label>
+                  <input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" id="pnl-recovery-bp" class="input-field num" value="1000">
+                </div>
+                <div>
+                  <label for="pnl-run-cost" style="font-size:12px;display:block;">월 추가 운영비 (원, 2인 기본 200,000)</label>
+                  <input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" id="pnl-run-cost" class="input-field num" value="200000">
+                </div>
+                <div>
+                  <label for="pnl-build-cost" style="font-size:12px;display:block;">파일럿 초기 구축비 가정 (원)</label>
+                  <input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" id="pnl-build-cost" class="input-field num" value="4800000">
+                </div>
               </div>
-              <input type="range" id="rngVisitors" min="200000" max="1200000" step="50000" value="450000" oninput="updatePnlSimulation()" style="width:100%; accent-color:var(--ink);" />
-            </div>
-
-            <div style="margin-bottom:18px;">
-              <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
-                <span>기준 평균 객단가 (AOV)</span>
-                <strong id="lblBaseAov">₩98,000</strong>
-              </div>
-              <input type="range" id="rngBaseAov" min="75000" max="150000" step="1000" value="98000" oninput="updatePnlSimulation()" style="width:100%; accent-color:var(--ink);" />
-            </div>
-
-            <div style="border-top:1px solid var(--line); padding-top:12px; display:flex; flex-direction:column; gap:10px; font-size:13px;">
-              <label style="display:flex; justify-content:space-between; cursor:pointer;">
-                <span>01. 기상 연동 골든존 &amp; 5-Step 광고 루프 (CVR·객단가 상승)</span>
-                <input type="checkbox" id="chkModWeather" checked onchange="updatePnlSimulation()" />
+              <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;cursor:pointer;">
+                <input type="checkbox" id="pnl-saas-toggle" style="width:18px;height:18px;">
+                <span>별도 SaaS 내재화 가정 활성화 (연 반복 +360만 / 첫해 이관비 차감 후 +240만 · 기본 모델은 0원 제외)</span>
               </label>
-              <label style="display:flex; justify-content:space-between; cursor:pointer;">
-                <span>02. 자체 상담톡·CRM &amp; UK 핏 매칭 (SaaS 91% 절감 + 반품률 감소)</span>
-                <input type="checkbox" id="chkModCs" checked onchange="updatePnlSimulation()" />
-              </label>
-              <label style="display:flex; justify-content:space-between; cursor:pointer;">
-                <span>03. 인하우스 AI 비주얼 스튜디오 (시즌 촬영·소재 외주비 절감)</span>
-                <input type="checkbox" id="chkModVisual" checked onchange="updatePnlSimulation()" />
-              </label>
-              <label style="display:flex; justify-content:space-between; cursor:pointer;">
-                <span>04. 성수·한남·명동 플래그십 QR 패스 &amp; 호텔 당일배송 (결품 회수)</span>
-                <input type="checkbox" id="chkModOmni" checked onchange="updatePnlSimulation()" />
-              </label>
-            </div>
-          </div>
 
-          <div class="ops-box">
-            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:22px;">
-              <div style="padding:14px; border:1px solid var(--line); background:var(--bg-ivory);">
-                <small style="font-size:11px; color:var(--ink-muted);">AS-IS 연간 순공헌이익</small>
-                <strong id="pnlBaseAnnual" style="display:block; font-size:22px; margin-top:4px;">₩64.2억</strong>
-              </div>
-              <div style="padding:14px; border:1px solid var(--ink); background:var(--bg-stone);">
-                <small style="font-size:11px; color:var(--ink-muted);">TO-BE 연간 순공헌이익</small>
-                <strong id="pnlTobeAnnual" style="display:block; font-size:22px; margin-top:4px;">₩108.6억</strong>
-              </div>
-              <div style="padding:14px; background:#141413; color:#ffffff;">
-                <small style="font-size:11px; color:#b5b2a8;">연간 영업이익 개선분</small>
-                <strong id="pnlNetGain" style="display:block; font-size:22px; margin-top:4px;">+₩44.4억</strong>
+              <div style="margin-top:14px;padding:12px 14px;background:var(--porcelain);border:1px solid var(--line);font-size:12px;color:var(--muted);">
+                <strong>통계적 검정력 고지 (§12.9):</strong> CVR 1.20%→1.23%(+3bp) 차이를 양측 유의수준 5%, 검정력 80%로 확정하려면 그룹당 약 <strong>209만 표본</strong>이 필요합니다. 월 3만 대상 세션 파일럿에서는 단기 CVR 확정 대신 <strong>오류 페이지 도달률, 판매 가능 옵션 비율, 사이즈 가이드 이용률, 14일 확정 반품률</strong>을 우선 검증합니다.
               </div>
             </div>
 
-            <strong style="font-size:13.5px; display:block; margin-bottom:10px;">부문별 손익 기여 워터폴 브레이크다운 (SIMULATION)</strong>
-            <div id="pnlWaterfallContainer"></div>
+            <div>
+              <div class="table-wrap" style="margin-bottom:16px;">
+                <table class="data-table" id="pnl-live-result-table"></table>
+              </div>
+              <span class="eyebrow">6개 표준 시나리오 전체 공개 (불리한 손실 시나리오 숨김 없음)</span>
+              <div class="table-wrap">
+                <table class="data-table" id="pnl-all6-table"></table>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
+        <!-- Multi-Country ERP Ledger (§11 & R14) -->
+        <div class="panel-card" style="margin-bottom:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <strong>다국가 운영 예시 회계 전표 (독립 차·대변 원화 환산 · 원문·환율출처·내부거래 양측 상계 검증)</strong>
+            <span class="ev-badge ev-badge--simulation">다국가 운영 예시 · SIMULATION</span>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="erp-entity-btns">
+              <button type="button" class="btn btn--sm" data-erp-entity="ALL">전체 연결 보기</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-erp-entity="KR-HQ">한국 본사 (KRW)</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-erp-entity="JP-TYO">일본 (JPY·100엔 단위 방어)</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-erp-entity="CN-SHA">중국 (CNY·소수2자리)</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-erp-entity="ID-JKT">인도네시아 (IDR·내부거래)</button>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;min-height:44px;cursor:pointer;">
+              <input type="checkbox" id="erp-elim-ic" checked style="width:16px;height:16px;">
+              <span>내부거래(ID-JKT ↔ KR-HQ) 연결 합계 제거</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;min-height:44px;cursor:pointer;">
+              <input type="checkbox" id="erp-missing-ic-pair" style="width:16px;height:16px;">
+              <span>대응 전표(KR-HQ) 누락 보류 시험</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;min-height:44px;cursor:pointer;">
+              <input type="checkbox" id="erp-missing-fx" style="width:16px;height:16px;">
+              <span>JPY 환율 누락 보류 시험</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;min-height:44px;cursor:pointer;">
+              <input type="checkbox" id="erp-imbalance-test" style="width:16px;height:16px;">
+              <span>1원 차대 불일치 탐지 시험</span>
+            </label>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:12px;">
+            <table class="data-table" id="erp-ledger-table"></table>
+          </div>
+          <div id="erp-balance-summary" class="num" style="font-size:13px;font-weight:500;"></div>
+        </div>
+
+        <!-- Unified Executive Decision Conclusion Box (§17 & R17 — Same Screen!) -->
+        <div class="panel-card exec-decision-card" id="exec-decision-summary" style="margin-bottom:28px;border-color:var(--navy);background:var(--porcelain);">
+          <span class="eyebrow">FINAL INVESTMENT DECISION SUMMARY · §17 CONCLUSION</span>
+          <h2 class="ko-title" style="font-size:24px;margin-bottom:12px;">첫해 기본 손실 공개 · 단독 손익분기 조건 · 파일럿 검증 전제</h2>
+          <div class="exec-decision-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px;">
+            <div class="exec-decision-item" style="padding:14px;background:var(--studio-white);border:1px solid var(--line);">
+              <strong style="font-size:12px;color:var(--muted);display:block;">01 · 기본 시나리오 (보수적 기준안)</strong>
+              <div class="num val-neg exec-decision-num" style="font-size:20px;margin:4px 0;">첫해 −2,574,846원</div>
+              <div style="font-size:12px;color:var(--muted);">연간 반복 운영손익 <code>+2,225,154원</code> 흑자이나 파일럿 초기 구축비(<code>4,800,000원</code>) 반영 시 약 26개월 회수</div>
+            </div>
+            <div class="exec-decision-item" style="padding:14px;background:var(--studio-white);border:1px solid var(--line);">
+              <strong style="font-size:12px;color:var(--muted);display:block;">02 · 첫해 손익분기 단독 조건 (+6bp)</strong>
+              <div class="num val-pos exec-decision-num" style="font-size:20px;margin:4px 0;">CVR +6bp → +462,708원</div>
+              <div style="font-size:12px;color:var(--muted);">기본 반품(<code>−30bp</code>)·결품 회수(<code>10%</code>) 고정 기준 <code>1.20%→1.26%</code> 시 흑자 전환 (반품·회수 효과 0 가정 시 <code>+8bp</code> 필요)</div>
+            </div>
+            <div class="exec-decision-item" style="padding:14px;background:var(--studio-white);border:1px solid var(--line);">
+              <strong style="font-size:12px;color:var(--muted);display:block;">03 · 파일럿 확대 전 필수 검증 전제</strong>
+              <div style="font-size:13px;font-weight:600;margin:4px 0;">선행 운영 지표 4종 우선 확인</div>
+              <div style="font-size:12px;color:var(--muted);">오류 링크 도달률 0% · 가용 옵션 노출 비율 · 사이즈 가이드 이용률 · 14일 확정 반품률 및 점포 실측 방문/SLA 확보 후 판단</div>
+            </div>
+          </div>
+          <div style="padding-top:14px;border-top:1px solid var(--line-strong);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+            <p class="exec-decision-quote" style="margin:0;font-size:18px;font-weight:600;color:var(--navy);">“브랜드의 감도를 지키고, 운영의 결과를 숫자로 검증합니다.”</p>
+            <span style="font-size:13px;color:var(--muted);">허곤 · Brand, Commerce &amp; AI Operations</span>
+          </div>
+        </div>
+
+        <!-- Live WASM Execution Audit Log -->
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <strong>실시간 WASM C-ABI 엔진 호출 검증 로그 (Rust Finance &amp; C++20 Store)</strong>
+            <span class="ev-badge ev-badge--observed" id="wasm-engine-badge">ON-DEMAND STANDBY</span>
+          </div>
+          <pre id="wasm-live-log" style="margin:0;padding:12px;background:var(--paper);border:1px solid var(--line);font-size:12px;max-height:200px;overflow-y:auto;white-space:pre-wrap;">PART 03 또는 호텔 당일배송 시뮬레이션 진입 시 WASM 엔진이 지연 초기화됩니다.</pre>
+        </div>
+      </section>
     </div>
-  </section>
+  </main>
 
-
-  <!-- =====================================================================
-       FOOTER
-  ====================================================================== -->
-  <footer class="site-footer">
-    <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;">
-      <div>
-        <div style="font-size:11px; color:#9e9b93; letter-spacing:0.1em; margin-bottom:6px;">BRAND STRATEGY · FULL-STACK STORE · AI CONTENT · OPERATIONS ARCHITECTURE</div>
-        <div style="font-size:21px; font-weight:800; color:#ffffff; margin-bottom:6px;">허곤 (Heo Gon) — D2C Business &amp; AI Transformation Leader</div>
-        <div style="color:#b8b5ad;">010-7979-8007 &nbsp;|&nbsp; hgwsj87@gmail.com &nbsp;|&nbsp; 지티에스글로벌 마케팅부 임원(팀장) · 20인 조직 총괄 &amp; 인하우스 AI 서비스 직접 개발·운영</div>
+  <!-- ========================================================================
+       EXECUTIVE CLOSING FOOTER (§17 Mandatory Statement)
+       ======================================================================== -->
+  <footer class="exec-footer" id="global-exec-footer">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">EXECUTIVE SUMMARY · 90-SECOND WALKTHROUGH</span>
+          <p class="exec-statement">브랜드의 감도를 지키고, 운영의 결과를 숫자로 검증합니다.</p>
+          <p style="margin:0;font-size:15px;color:var(--muted);">허곤 · Brand, Commerce &amp; AI Operations</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn--sm" id="btn-footer-open-wt">90초 9단계 시연 열기</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-goto="#/store">01 공식스토어</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-goto="#/studio/film">02 콘텐츠 스튜디오</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-goto="#/ops/erp-pnl">03 손익 검증 결론</button>
+        </div>
       </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="exec-link-pill" style="background:transparent; cursor:pointer;" onclick="switchShowcasePart('store')">01. AI 공식스토어</button>
-        <button class="exec-link-pill" style="background:transparent; cursor:pointer;" onclick="switchShowcasePart('studio')">02. AI 콘텐츠 스튜디오</button>
-        <button class="exec-link-pill" style="background:transparent; cursor:pointer;" onclick="switchShowcasePart('ops')">03. AI 업무 시스템</button>
-        <a href="portfolio.html" class="exec-link-pill">14P 제안서형 포트폴리오 ↗</a>
+      <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--pewter);">
+        본 플랫폼은 락피쉬웨더웨어(AU Brands) 브랜드·커머스·AI 운영 고도화 제안을 위한 포트폴리오 실증 환경입니다. 상품 가격·공식 이미지·기술 감사 사실(OBSERVED), 전직장 수행 경력(PROVEN), 보수적 가정 기반 시뮬레이션(SIMULATION)을 엄격히 분리하여 표기하며 실제 결제는 발생하지 않습니다.
       </div>
     </div>
   </footer>
 
-
-  <!-- =====================================================================
-       MODALS: PRODUCT DETAIL PAGE (PDP), UK FIT FINDER, WEATHER PASS, LIGHTBOX
-  ====================================================================== -->
-  <div class="modal-backdrop" id="pdpModal" onclick="closeModal('pdpModal')">
-    <div class="pdp-modal-card" onclick="event.stopPropagation()">
-      <div class="pdp-media-col">
-        <img id="pdpMainImg" src="assets/media/prod_rainboot.jpg" alt="상품 상세 이미지" />
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <img id="pdpSubImg1" src="assets/media/v2/kf_01_macro_splash.jpg" alt="착용 화보 1" style="aspect-ratio:16/10; cursor:pointer;" onclick="swapPdpMain(this.src)" />
-          <img id="pdpSubImg2" src="assets/media/v2/ed_diptych_heritage.jpg" alt="착용 화보 2" style="aspect-ratio:16/10; cursor:pointer;" onclick="swapPdpMain(this.src)" />
-        </div>
+  <!-- ========================================================================
+       SHARED ACCESSIBLE DRAWER (Focus-Trapped Modal with Inert Background)
+       ======================================================================== -->
+  <div id="global-drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel" id="global-drawer-panel">
+      <div class="drawer-head">
+        <strong id="drawer-title" style="font-size:16px;">안내</strong>
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-close-drawer">닫기 ✕</button>
       </div>
-
-      <div class="pdp-detail-col">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-          <div>
-            <div class="eyebrow-tag" id="pdpBrandLine">ROCKFISH WEATHERWEAR · CORE</div>
-            <h2 style="font-size:24px; font-weight:800;" id="pdpTitle">오리지널 브리티시 레인부츠</h2>
-          </div>
-          <button class="btn-line" style="padding:6px 12px;" onclick="closeModal('pdpModal')">닫기 ✕</button>
-        </div>
-
-        <div style="font-size:21px; font-weight:800;" id="pdpPrice">₩87,000</div>
-        <p style="font-size:13.5px; color:var(--ink-body); line-height:1.65;" id="pdpStory"></p>
-
-        <!-- AI UK 핏 즉시 매칭 박스 -->
-        <div style="padding:14px; background:var(--bg-stone); border:1px solid var(--line);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:13px;">AI UK 사이즈 &amp; 양말 두께 적합도 매칭</strong>
-            <button style="background:none; border:none; text-decoration:underline; font-size:12px; font-weight:700; cursor:pointer;" onclick="closeModal('pdpModal'); openFitFinderModal();">내 발 치수 상세 변경 →</button>
-          </div>
-          <div style="font-size:14px; font-weight:800;" id="pdpFitRecText">추천 사이즈: UK 4.5 (KR 240) — 적합도 98%</div>
-        </div>
-
-        <!-- 성수·한남·명동 실시간 매장 재고 & 호텔 당일배송 -->
-        <div>
-          <strong style="font-size:12.5px; display:block; margin-bottom:6px;">오프라인 플래그십 실시간 재고 &amp; 투숙 호텔 당일 직배송</strong>
-          <div class="store-stock-list">
-            <div class="stock-row"><span>성수 플래그십 (연무장길 40)</span><strong style="color:var(--status-ok);">픽업 가능 · 호텔 당일배송 지원</strong></div>
-            <div class="stock-row"><span>한남 플래그십 (이태원로54길)</span><strong style="color:var(--status-ok);">재고 여유 (UK 3.5 ~ 5.5)</strong></div>
-            <div class="stock-row"><span>명동 / 도산공원 스토어</span><span>일부 사이즈 품절 임박 (QR 예약 가능)</span></div>
-          </div>
-        </div>
-
-        <div style="display:flex; gap:10px; margin-top:auto;">
-          <button class="btn-ink" style="flex:1; padding:14px;" id="pdpAddBagBtn">기상 맞춤 번들로 쇼핑백 담기</button>
-          <button class="btn-line" onclick="closeModal('pdpModal'); switchShowcasePart('studio'); setTimeout(()=>document.getElementById('threeViewport').scrollIntoView({behavior:'smooth'}),120);">360° 3D 스튜디오로 보기</button>
-        </div>
-      </div>
+      <div class="drawer-body" id="drawer-body-mount"></div>
     </div>
   </div>
 
-  <!-- AI UK Size & Fit Finder Modal -->
-  <div class="modal-backdrop" id="fitFinderModal" onclick="closeModal('fitFinderModal')">
-    <div onclick="event.stopPropagation()" style="background:var(--bg-ivory); border:1.5px solid var(--ink); padding:32px; max-width:520px; width:100%;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <div>
-          <div class="eyebrow-tag">RUST WASM PHYSICAL TOLERANCE ENGINE</div>
-          <h3 style="font-size:22px; font-weight:800;">AI UK 사이즈 &amp; 착화감 정밀 진단</h3>
-        </div>
-        <button class="btn-line" style="padding:5px 10px;" onclick="closeModal('fitFinderModal')">닫기</button>
-      </div>
-
-      <div style="display:flex; flex-direction:column; gap:14px; font-size:13px;">
-        <div>
-          <label style="font-weight:700; display:block; margin-bottom:6px;">대상 카테고리 선택</label>
-          <select id="fitCategory" onchange="updateFitPrediction()" style="width:100%; padding:10px; border:1px solid var(--line-strong); background:#fff; font-weight:600;">
-            <option value="0">오리지널 레인부츠 (천연고무 무신축 골형)</option>
-            <option value="1">벨라 퀼티드 메리제인 (발등 스트랩 골형)</option>
-            <option value="2">블리스 / Node 스니커즈 (투웨이 레이스업 골형)</option>
-            <option value="3">클라우디 시어링 퍼 부츠/뮬 (고밀도 털 안감 5mm)</option>
-          </select>
-        </div>
-
-        <div>
-          <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;">
-            <span>실측 발 길이</span>
-            <strong id="lblFootMm">235 mm</strong>
-          </div>
-          <input type="range" id="rngFootMm" min="220" max="255" step="5" value="235" oninput="updateFitPrediction()" style="width:100%; accent-color:var(--ink);" />
-        </div>
-
-        <div>
-          <label style="font-weight:700; display:block; margin-bottom:6px;">발볼 · 발등 체형</label>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;" id="segWidth">
-            <button class="btn-line" data-val="0" onclick="selectFitSeg('segWidth', this)">좁은 칼발</button>
-            <button class="btn-line active" data-val="1" onclick="selectFitSeg('segWidth', this)">표준 발볼</button>
-            <button class="btn-line" data-val="2" onclick="selectFitSeg('segWidth', this)">넓음·발등높음</button>
-          </div>
-        </div>
-
-        <div>
-          <label style="font-weight:700; display:block; margin-bottom:6px;">함께 착용할 양말 두께</label>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;" id="segSock">
-            <button class="btn-line" data-val="0" onclick="selectFitSeg('segSock', this)">스타킹·맨발</button>
-            <button class="btn-line active" data-val="1" onclick="selectFitSeg('segSock', this)">기본 면양말</button>
-            <button class="btn-line" data-val="2" onclick="selectFitSeg('segSock', this)">두꺼운 니트삭스</button>
-          </div>
-        </div>
-
-        <div style="padding:16px; background:var(--bg-white); border:1px solid var(--ink);">
-          <div style="font-size:11px; color:var(--ink-muted); font-weight:700;">BEST MATCH RESULT</div>
-          <div id="fitBestHeadline" style="font-size:21px; font-weight:800; margin:4px 0;">UK 4.5 (KR 240) — 적합도 98%</div>
-          <p id="fitAdviceNote" style="font-size:12.5px; color:var(--ink-body); margin-bottom:10px;"></p>
-          <div id="fitBarsContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Weather Pass Modal -->
-  <div class="modal-backdrop" id="passportModal" onclick="closeModal('passportModal')">
-    <div onclick="event.stopPropagation()" style="background:var(--bg-ivory); border:1.5px solid var(--ink); padding:32px; max-width:460px; width:100%;">
-      <div class="eyebrow-tag">SEONGSU &amp; HANNAM FLAGSHIP OMNICHANNEL PASS</div>
-      <h3 class="serif-en" style="font-size:30px; margin:4px 0 12px;">Rockfish Weather Pass</h3>
-      <div id="passportDetails" style="border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:14px 0; font-size:13px; line-height:1.8; margin-bottom:16px;"></div>
-      <p style="font-size:12.5px; color:var(--ink-body); margin-bottom:18px;">
-        성수·한남 플래그십 방문 시 외부 우천 대기열 없이 2층 콘월 티하우스로 우선 입장하거나, 현장 결품 사이즈를 명동·홍대 투숙 호텔로 당일 무료 직배송(즉시 Tax-Free 적용) 받을 수 있습니다.
-      </p>
-      <button class="btn-ink" style="width:100%;" onclick="closeModal('passportModal')">패스 저장 완료</button>
-    </div>
-  </div>
-
-  <!-- Image Lightbox Modal -->
-  <div class="modal-backdrop" id="imageLightbox" onclick="closeModal('imageLightbox')">
-    <div onclick="event.stopPropagation()" style="max-width:1120px; width:100%;">
-      <div style="display:flex; justify-content:space-between; align-items:center; color:#ffffff; margin-bottom:10px; font-size:13px;">
-        <span id="lightboxCaption"></span>
-        <button class="btn-hero-white" style="padding:5px 12px;" onclick="closeModal('imageLightbox')">닫기 (ESC)</button>
-      </div>
-      <img id="lightboxImg" src="" alt="확대 이미지" style="max-height:82vh; margin:0 auto; border:1px solid rgba(255,255,255,0.25);" />
-    </div>
-  </div>
-
-  <!-- 우측 하단 플로팅 ROCKFISH CARE 다국어 컨시어지 -->
-  <button class="rf-care-fab" onclick="toggleCareWidget()">
-    ROCKFISH CARE · AI 다국어 컨시어지
-  </button>
-
-  <aside class="rf-care-drawer" id="rfCareDrawer">
-    <div class="rfc-head">
-      <div>
-        <strong style="font-size:14px; display:block;">ROCKFISH CARE Concierge</strong>
-        <span style="font-size:11px; color:#b8b5ad;">자체 구축 AI 상담 · UK 사이즈 · 성수 재고 · 호텔 당일배송</span>
-      </div>
-      <button onclick="toggleCareWidget(false)" style="background:none; border:none; color:#fff; font-size:16px; cursor:pointer;">✕</button>
-    </div>
-
-    <div class="rfc-langs">
-      <button class="rfc-lang-btn active" onclick="setCareLang('kr', this)">한국어</button>
-      <button class="rfc-lang-btn" onclick="setCareLang('en', this)">English</button>
-      <button class="rfc-lang-btn" onclick="setCareLang('jp', this)">日本語</button>
-      <button class="rfc-lang-btn" onclick="setCareLang('cn', this)">中文</button>
-    </div>
-
-    <div class="rfc-messages" id="rfcMessages"></div>
-    <div class="rfc-quick-prompts" id="rfcQuickPrompts"></div>
-
-    <form class="rfc-input-row" onsubmit="sendCareMessage(event)">
-      <input type="text" id="rfcInput" placeholder="사이즈 추천, 성수 매장 재고, 날씨 번들을 물어보세요..." />
-      <button type="submit">전송</button>
-    </form>
-  </aside>
-
-  <!-- 로컬 file:// 및 라이브 https:// 양쪽 모두 100% 작동하는 WASM 번들 & 앱 스크립트 -->
-  <script src="assets/wasm/wasm_bundle.js"></script>
-  <script defer src="app.js"></script>
+  <!-- Classic non-ESM scripts (wasm-bundle.js & Three.js are lazy-loaded on demand!) -->
+  <script src="js/data-registry.js"></script>
+  <script src="js/engines-bridge.js"></script>
+  <script src="js/viewer-3d.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
